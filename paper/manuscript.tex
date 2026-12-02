@@ -1,4 +1,3 @@
-% Compile twice with pdfLaTeX. All figures and the bibliography are self-contained.
 \documentclass[11pt,reqno]{amsart}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amssymb}
@@ -50,8 +49,11 @@
 \DeclareMathOperator{\Cov}{Cov}
 \raggedbottom
 \title[Heckett's factor-graph debate in relative cohomology]{Heckett's Factor-Graph Debate\\in Relative Cohomology}
+\author[Conor Sheridan]{Conor Sheridan\\
+  \NoCaseChange{\href{mailto:siridconor@gmail.com}{\texttt{siridconor@gmail.com}}}}
+\date{\today}
 \keywords{Relative cohomology, factor-graph debate, signed graphs, Ising model}
-\date{}
+
 \begin{document}
 \begin{abstract}
 We recast Alexander Heckett's judge for binary factor-graph debate in
@@ -76,18 +78,30 @@ even with a uniform field and identical agreement-favouring pairs.
 
 \section*{Introduction}
 
-In Alexander Heckett's factor-graph debate, revealing a claim tells the
-judge which variable to include. Its truth value is still unknown. The judge
-sums over the visible variables using the factors whose arguments have all
-appeared. Heckett asks how closely the resulting odds under optimal play
-approximate the odds at full disclosure. His bounds use the range of
-log odds over all transcripts containing a connected set of claims,
-called a core. A player who can reveal that core can use its range to
-bound the game error~\cite{Heckett,Companion}. We express the judge's
-odds as a ratio of masses in relative cohomology. This gives an exact
-rule for updating the odds after a reveal. It also identifies instances
-in which the core and the full transcript attain the two extremes in
-Heckett's range.
+In Alexander Heckett's factor-graph debate~\cite{Heckett}, revealing a
+claim tells the judge which variable to include. Its truth value is
+still unknown. The judge sums over the visible variables using the
+factors whose arguments have all appeared. We characterize when the
+signs of their comparisons force the odds of one target bit to be at
+least one on every transcript and nondecreasing under revelation,
+uniformly over the comparison strengths. In this case the current
+and full transcripts attain the extreme log odds over all completions.
+We also determine the worst-case log-odds error of optimal play on
+each fixed claim graph. For every legal move budget this error is
+either zero or unbounded.
+
+In the related feature debate of Kova\v{r}\'{i}k and Carey, a player
+reports the value of a selected feature~\cite{KovarikCarey}. Heckett
+measures how closely a debate over a subset of claims approximates the
+odds the judge assigns at full disclosure. He takes a connected set
+containing the target,
+called a \emph{core}, and considers the range of log odds over all
+transcripts containing it. This range, the \emph{oscillation} of the
+core, bounds the game error whenever each player has enough turns to
+reveal the core. Heckett gives bounds in terms of the individual
+factors and estimates for ensembles of random factors~\cite{Heckett}.
+The mathematical companion develops these estimates and lower bounds
+on regular trees~\cite{Companion}.
 
 A single neighbour can reverse a verdict. Give the target \(t\) weights
 \((3,4)\) for its two bits and its neighbour \(u\) weights \((3,1)\).
@@ -95,56 +109,81 @@ Let their pair factor give weight \(3\) to agreement and \(1\) to
 disagreement. With only \(t\) visible, the odds for zero are \(3/4\).
 After \(u\) appears, summing over its bit contributes \(10\) at \(t=0\)
 and \(6\) at \(t=1\). Thus the new odds are \((3/4)(10/6)=5/4\).
-The factor \(5/3\) measures what this reveal does to the verdict.
-To interpret it, we need a description in which comparisons visible
-before and after the reveal can be related.
+What does the multiplier \(5/3\) measure?
 
-The two target values supply the boundary condition for that description.
-Write every table as weighted comparisons between pairs of bits, using
-a reference bit fixed at zero for comparisons to an absolute value.
-A vertex labeling assigns a difference to each comparison edge. These
-differences sum to zero around every cycle. Along a path from the reference
-to the target, their sum is the target bit. Ordinary cohomology tests
-cycle consistency. Passing to cohomology relative to the two endpoints
-also retains the path sum that distinguishes the judge's two verdicts.
+The cut-space expansion of the Ising partition function sums over the
+edge differences of spin configurations~\cite{Farr}. Pinning a spin
+at its two values gives the familiar ratio of restricted partition
+sums~\cite[\S2]{PetersRegts}. For debate we must also retain which
+reveal activates each comparison. We write each factor as weighted
+comparisons between pairs of bits, introducing a reference \(g\)
+fixed at zero. Each comparison carries the set of claims needed to
+make its source factor visible. For example, a pair factor on \(t,u\)
+can contribute a comparison between \(g\) and \(t\) that first
+appears when \(u\) is revealed. The edge
+differences induced by a labeling sum to zero around every cycle.
+Their sum along a path from \(g\) to \(t\) records the target bit.
 
-This gives an exact representation of Heckett's judge. On a transcript
-\(S\), sample the edge differences independently according to their
-comparison weights, and let \(\mu_S\) be the distribution of their relative
-class. Write \(0\) and \(\lambda_S\) for the classes compatible with
-target bits zero and one. Theorem~\ref{thm:judge} gives odds
+Fixing both endpoint bits retains this path sum in relative
+cohomology. On a transcript \(S\), sample the edge differences
+independently with their comparison weights, and let \(\mu_S\) be the
+law of their class relative to \(\{g,t\}\). The classes compatible
+with target bits zero and one are \(0\) and \(\lambda_S\).
+Theorem~\ref{thm:judge} gives the odds for zero as
+\(O(S)=\mu_S(0)/\mu_S(\lambda_S)\). For \(S\subseteq T\),
+restriction sends the law \(\mu_T\) to \(\mu_S\), and every pattern
+compatible with a given target bit on \(T\) remains compatible on
+\(S\). If \(q_i(S,T)\)
+is the conditional probability that compatibility with target bit \(i\)
+survives, Theorem~\ref{thm:revelation} gives
 \[
-                       O(S)=\frac{\mu_S(0)}{\mu_S(\lambda_S)}.
+                     \frac{O(T)}{O(S)}=\frac{q_0(S,T)}{q_1(S,T)} .
 \]
-Under restriction, a pattern compatible on a larger transcript is still
-compatible on the smaller one. For each target bit we can therefore ask
-what fraction of the previously compatible patterns survive a reveal.
-The ratio of these two probabilities is the odds multiplier, including
-the \(5/3\) in the example above (Theorem~\ref{thm:revelation}).
+In the example the two survival probabilities on the active
+comparisons are \(5/8\) and \(3/8\).
 
-The same boundary condition answers a different question when the
-cochain records the difference each edge \emph{prefers}. On the union
-of simple paths between the pins, signed-graph balance detects whether
-the preferences fit together~\cite{Harary}. Their relative class also
-records which target bit they favour. Ferromagnetic correlation
-inequalities turn this into an exact criterion for one bit to be weakly
-favoured on every transcript and for its odds to increase weakly under
-every reveal, uniformly over strengths with the given signs and support
-(Theorem~\ref{thm:balance}). On a balanced instance the current and
-full log odds are consequently the two endpoints of Heckett's completion
-interval. With conflicting paths, varying the strengths can produce
-any prescribed positive full odds.
+We next apply the relative construction to the difference each active
+edge \emph{prefers}. Harary's balance theorem relates the signs of cycles
+and paths in a signed graph~\cite{Harary}. Koma gives a cohomological
+description of frustration in Ising spin glasses~\cite[\S3]{Koma}.
+For the judge, take the union \(P\) of the simple active paths from
+\(g\) to \(t\). When the pins are joined, Theorem~\ref{thm:balance}
+proves that all these paths have the same preferred parity if and
+only if one target bit is weakly favoured on every transcript and
+its odds increase weakly under every reveal, at all strengths with
+the given signs and support. If the common parity is \(i\), the
+relative preference class on \(P\) is \(i\lambda_P\) and the favoured
+bit is \(i\). Switching the vertex labels turns all these comparisons
+into agreements, so the Griffiths--Kelly--Sherman inequalities give
+weak monotonicity~\cite{FriedliVelenik}. We use the switching lemma
+for random currents~\cite{Currents} to show that the increase is
+strict exactly when a newly visible edge lies on a simple active path
+between the pins in the enlarged transcript.
 
-Knowing the direction of an update leaves its size open. To return
-to Heckett's game, we fix the claim graph and ask what the move budget
-alone guarantees when all positive tables may vary. The error is
-always zero if play exhausts the graph or each player has enough
-turns to reveal every other vertex in the target component. A homogeneous
-agreement model makes the error unbounded at every remaining legal
-budget (Theorem~\ref{thm:budget}). Finally, when the tables are given
-by approximations, the game value can be computed to any accuracy.
-Listing every optimal move also requires deciding which children tie
-at that value (Appendix~\ref{sec:computation}).
+Consequently the oscillation on a balanced \(P\) is exactly
+\(\osc(S)=|L_V-L_S|\), where \(L_S=\log O(S)\). The least transcript
+of zero oscillation consists of \(t\) and the claims required to
+activate every edge of \(P\) (Corollary~\ref{cor:osc}). When two
+paths disagree, every prescribed full odds value \(R>0\) is
+attainable. We construct edge penalties that are rational functions
+of \(R\) on \((0,\infty)\). Thus rational odds can be realized by
+rational normalized tables with the prescribed signs and support.
+If no active path joins the pins, every transcript gives a tie.
+
+Finally, let the claim graph have \(n\) vertices, of which \(c\)
+belong to the target component, and give each player \(h\) turns.
+Theorem~\ref{thm:budget} shows that optimal play gives the full odds
+for every choice of positive tables exactly when \(2h=n-1\) or
+\(h\ge c-1\). At every other legal budget, the player minimizing
+the odds for zero can keep a vertex of the target component hidden.
+A uniform field and identical agreement-favouring pair factors
+already make the resulting
+log-odds error arbitrarily large. For tables given by Cauchy names,
+Appendix~\ref{sec:computation} also shows that the minimax value is
+computable and that listing all optimal moves at a given nonterminal
+history across games of arbitrary finite size has Weihrauch degree
+\(\mathrm{LPO}^{*}\), the degree of a finite batch of tests for
+whether binary sequences vanish identically.
 
 \section{Heckett's judge on a transcript}\label{sec:judge}
 
@@ -2052,12 +2091,30 @@ Topology}}, Cambridge University Press, Cambridge, 2002.
 A. Heckett, \href{https://www.lesswrong.com/posts/GwhDhEgEc8YjDK4jd/local-factor-graph-debate}{Local
 Factor Graph Debate}, 11 September 2026.
 
+\bibitem{Koma}
+T. Koma, \href{https://doi.org/10.1088/1751-8113/44/29/295001}{Algebraic
+topology of spin glasses}, \emph{J. Phys. A: Math. Theor.} \textbf{44}
+(2011), 295001.
+
+\bibitem{KovarikCarey}
+V. Kova\v{r}\'{i}k and R. Carey,
+\href{https://ceur-ws.org/Vol-2560/paper3.pdf}{(When) is truth-telling
+favored in AI debate?}, in \emph{Proceedings of the Workshop on Artificial
+Intelligence Safety (SafeAI 2020)}, CEUR Workshop Proceedings
+\textbf{2560} (2020), 128--137.
+
 \bibitem{LemmensNussbaum}
 B. Lemmens and R.~D. Nussbaum,
 \href{https://doi.org/10.4171/147-1/10}{Birkhoff's version of Hilbert's
 metric and its applications in analysis}, in \emph{Handbook of Hilbert
 Geometry}, A. Papadopoulos and M. Troyanov (eds.), European Mathematical
 Society, Z\"urich, 2014, 275--303.
+
+\bibitem{PetersRegts}
+H. Peters and G. Regts,
+\href{https://doi.org/10.1112/jlms.12286}{Location of zeros for the partition
+function of the Ising model on bounded degree graphs}, \emph{J. Lond. Math.
+Soc.} (2) \textbf{101} (2020), 765--785.
 
 \bibitem{Stacks}
 The Stacks Project Authors, \emph{The Stacks Project},
@@ -2076,3 +2133,4 @@ in Analysis}, V. Brattka and P. Hertling (eds.), Springer, Cham, 2021,
 367--417.
 \end{thebibliography}
 \end{document}
+

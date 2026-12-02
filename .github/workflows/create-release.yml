@@ -11,6 +11,8 @@ on:
 jobs:
   lean-release-tag:
     name: Add Lean release tag
+    # The tagger needs a commit on both sides of the push.
+    if: ${{ !github.event.created && !github.event.deleted }}
     runs-on: ubuntu-latest
     permissions:
       contents: write

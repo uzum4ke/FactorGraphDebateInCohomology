@@ -1,0 +1,128 @@
+module
+
+public import FactorGraphDebateInCohomology
+
+/-!
+# Axiom audit of the main algebraic and counting results
+-/
+
+#print axioms FactorGraphDebate.Graph.nonempty_primitive_iff
+#print axioms FactorGraphDebate.Graph.card_h0
+#print axioms FactorGraphDebate.Graph.enumerator_eq_product
+#print axioms FactorGraphDebate.Graph.pinnedSum_eq_classMass
+#print axioms FactorGraphDebate.FactorModel.assignmentWeight_eq_comparison
+#print axioms FactorGraphDebate.FactorModel.transcript_partition_eq_coefficient
+#print axioms FactorGraphDebate.FactorModel.transcript_odds_eq_classProbability_ratio
+
+#print axioms FactorGraphDebate.Graph.Inclusion.restriction_comp
+#print axioms FactorGraphDebate.Graph.Inclusion.classProbability_pushforward
+#print axioms FactorGraphDebate.FactorModel.revelation_law
+#print axioms FactorGraphDebate.FactorModel.extensionProbability_eq_conditional
+#print axioms FactorGraphDebate.FactorModel.optimalLogOdds_eq_log
+#print axioms FactorGraphDebate.FactorModel.multiplicative_discrepancy
+#print axioms FactorGraphDebate.FactorModel.zero_error_budget
+#print axioms FactorGraphDebate.FactorModel.unbounded_homogeneous_error
+#print axioms FactorGraphDebate.FactorModel.opposite_verdicts
+#print axioms FactorGraphDebate.FactorModel.separatingModel_incomplete
+#print axioms FactorGraphDebate.FactorModel.universalSufficient_iff
+#print axioms FactorGraphDebate.Graph.boundaryOdds_glue
+#print axioms FactorGraphDebate.Graph.boundaryPartition_eq_of_subsingleton
+#print axioms FactorGraphDebate.Path.odds_bias
+
+#print axioms FactorGraphDebate.Graph.pinOdds_glue_subsingleton
+#print axioms FactorGraphDebate.Graph.pinOdds_glue_twoPins
+#print axioms FactorGraphDebate.Graph.pinOdds_eq_pathSupport
+#print axioms FactorGraphDebate.Graph.edgeDepends_iff_onPinPath
+#print axioms FactorGraphDebate.Path.chain_odds_bias
+#print axioms FactorGraphDebate.Graph.least_universallyTagSufficient
+#print axioms FactorGraphDebate.FactorModel.odds_eq_pathSupport
+#print axioms FactorGraphDebate.FactorModel.comparison_universalSufficiency_iff
+#print axioms FactorGraphDebate.FactorModel.hardModel_active_agreement
+
+#print axioms FactorGraphDebate.stratumWeight_preferred
+#print axioms FactorGraphDebate.Graph.pinOdds_preferred
+#print axioms FactorGraphDebate.Graph.absolute_zero_iff_two_lifts
+#print axioms FactorGraphDebate.Graph.preferenceLambda_ne_zero
+#print axioms FactorGraphDebate.Graph.cycleBalanced_iff_absolute_zero
+#print axioms FactorGraphDebate.Graph.common_path_parity_iff_relative
+#print axioms FactorGraphDebate.Graph.preferenceClass_iff_path_parity
+#print axioms FactorGraphDebate.Graph.isingCorrelation_nonneg
+#print axioms FactorGraphDebate.Graph.isingCorrelation_mono
+#print axioms FactorGraphDebate.Graph.isingCorrelation_path_derivative
+#print axioms FactorGraphDebate.Graph.balanced_logOdds_mono
+#print axioms FactorGraphDebate.Graph.isingCorrelation_edge_margin
+#print axioms FactorGraphDebate.RevelationGame.oscillation_eq
+#print axioms FactorGraphDebate.RevelationGame.budget_error_antitone
+#print axioms FactorGraphDebate.RevelationGame.budget_error_decreasing
+#print axioms FactorGraphDebate.Examples.balanced_full_odds
+#print axioms FactorGraphDebate.Graph.pinBias_fourier_subsets
+#print axioms FactorGraphDebate.Graph.fixed_weight_reversal_iff
+#print axioms FactorGraphDebate.Graph.relative_annihilator_iff
+#print axioms FactorGraphDebate.Graph.classProbability_unit_deletion
+#print axioms FactorGraphDebate.FactorModel.contributing_triangle_parity
+#print axioms FactorGraphDebate.torus_kernel
+#print axioms FactorGraphDebate.Graph.pathSignCertificate_pos_iff
+#print axioms FactorGraphDebate.rationalShrink_certified
+#print axioms FactorGraphDebate.FactorModel.chamber_semialgebraic
+#print axioms FactorGraphDebate.FactorModel.chamber_optimalMoves
+#print axioms FactorGraphDebate.FactorModel.chamber_value_rational
+#print axioms FactorGraphDebate.FactorModel.scaleTables_mem_chamber
+#print axioms FactorGraphDebate.Graph.theoremB
+#print axioms FactorGraphDebate.Graph.logOdds_surjective_of_unbalanced
+#print axioms FactorGraphDebate.Graph.balanced_tagged_strict_iff
+#print axioms FactorGraphDebate.Graph.balanced_oscillation
+#print axioms FactorGraphDebate.Graph.balanced_zero_oscillation_iff
+#print axioms FactorGraphDebate.Graph.balanced_budget_error
+#print axioms FactorGraphDebate.messageLog_lipschitz
+#print axioms FactorGraphDebate.messageLog_optimal
+#print axioms FactorGraphDebate.Examples.fourCycle_full_odds
+#print axioms FactorGraphDebate.Examples.fourCycle_proper_odds
+#print axioms FactorGraphDebate.Examples.fourCycle_game_discrepancy
+#print axioms FactorGraphDebate.Examples.symmetricFourCycle_full_odds
+#print axioms FactorGraphDebate.Graph.deletion_kernel_generated
+#print axioms FactorGraphDebate.Graph.unit_deletion_ratio
+#print axioms FactorGraphDebate.FactorModel.transcriptOdds_eq_masked_comparisons
+#print axioms FactorGraphDebate.Graph.masked_pinOdds_eq_activePath
+#print axioms FactorGraphDebate.Graph.tune_penalty
+#print axioms FactorGraphDebate.Graph.EdgeWalk.path_product_sign_iff
+
+#print axioms FactorGraphDebate.FactorModel.balanced_revelation_direction
+#print axioms FactorGraphDebate.FactorModel.balanced_exact_oscillation
+#print axioms FactorGraphDebate.FactorModel.balanced_zero_oscillation_iff
+#print axioms FactorGraphDebate.FactorModel.balanced_optimal_error_antitone
+#print axioms FactorGraphDebate.FactorModel.preferred_lift_of_path_test
+#print axioms FactorGraphDebate.FactorModel.path_test_direction
+#print axioms FactorGraphDebate.FactorModel.path_test_strict_iff
+#print axioms FactorGraphDebate.Graph.TwoCutWitness.partition_face_zero
+#print axioms FactorGraphDebate.Graph.TwoCutWitness.partition_face_one
+#print axioms FactorGraphDebate.Graph.TwoCutWitness.endpoint_signs
+#print axioms FactorGraphDebate.Graph.exists_rationalOddsSection
+#print axioms FactorGraphDebate.Graph.exists_rationalOddsSection_of_path_unbalanced
+#print axioms FactorGraphDebate.FactorModel.exists_rationalModelSection
+#print axioms FactorGraphDebate.FactorModel.RationalModelSection.rational_target
+#print axioms FactorGraphDebate.Examples.hiddenField_reversal_iff
+
+#print axioms FactorGraphDebate.Effective.OraclePartrec.substitute
+#print axioms FactorGraphDebate.Effective.binaryApproximation_names
+#print axioms FactorGraphDebate.Effective.polynomialBound_tendsto
+#print axioms FactorGraphDebate.Effective.payoffBound_sound
+#print axioms FactorGraphDebate.Effective.valueApproximation_partrec
+#print axioms FactorGraphDebate.Effective.finite_game_value_realizer
+#print axioms FactorGraphDebate.Effective.original_game_value_names
+#print axioms FactorGraphDebate.Effective.original_game_approximate_policies
+#print axioms FactorGraphDebate.RevelationGame.rational_epsilon_optimal
+#print axioms FactorGraphDebate.Effective.sign_oracle_iff_LPO
+#print axioms FactorGraphDebate.Effective.zero_oracle_iff_WLPO
+#print axioms FactorGraphDebate.Effective.weak_compare_oracle_iff_LLPO
+#print axioms FactorGraphDebate.Effective.attaining_list_oracle_iff_WLPO
+#print axioms FactorGraphDebate.Effective.attaining_move_oracle_iff_LLPO
+#print axioms FactorGraphDebate.Effective.comparisonBatch_computable
+#print axioms FactorGraphDebate.Effective.lowerInstance_computable
+#print axioms FactorGraphDebate.Effective.optimal_move_lists_weihrauch_LPOStar
+#print axioms FactorGraphDebate.Effective.expandedGame_optimal_moves
+#print axioms FactorGraphDebate.Effective.encodedStar_parameter_optimal
+#print axioms FactorGraphDebate.Effective.expandedGame_is_original
+#print axioms FactorGraphDebate.Effective.original_move_lists_weihrauch_LPOStar
+#print axioms FactorGraphDebate.FactorModel.optimalMoves_odds_eq_log
+#print axioms FactorGraphDebate.Effective.OriginalGameWitness.move_list_correct
+#print axioms FactorGraphDebate.Effective.uniform_approximate_move_realizer

@@ -1,0 +1,1864 @@
+% Compile twice with pdfLaTeX. Both figures and the bibliography are self-contained.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage[letterpaper,textwidth=5.85in,textheight=8.5in,centering]{geometry}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Heckett's Factor-Graph Debate in Relative Cohomology},
+  pdfsubject={Heckett's judge, monotone revelation, and optimal play}}
+\theoremstyle{plain}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{construction}[theorem]{Construction}
+\newtheorem*{construction*}{Construction}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+% Keep a proof or construction heading with the start of its list.
+\makeatletter
+\AddToHook{env/enumerate/begin}{%
+  \@beginparpenalty=\@M\relax
+  \setlength{\emergencystretch}{1em}}
+\makeatother
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\R}{\mathbb R}
+\newcommand{\judge}{\mathcal J}
+\newcommand{\PP}{\mathbb P}
+\DeclareMathOperator{\Val}{Val}
+\DeclareMathOperator{\osc}{osc}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Cov}{Cov}
+\raggedbottom
+\title[Heckett's factor-graph debate in relative cohomology]{Heckett's Factor-Graph Debate\\in Relative Cohomology}
+\keywords{Relative cohomology, factor-graph debate, signed graphs, Ising model}
+\date{}
+\begin{document}
+\begin{abstract}
+We recast Alexander Heckett's judge for binary factor-graph debate in
+relative cohomology. For finite graphs with positive unary and pair factors,
+each target value selects a relative class on a weighted graph of comparisons.
+The ratio of the two class masses gives the judge's odds. A reveal multiplies
+those odds by the ratio of two conditional probabilities, one for extending
+compatible edge differences at each target value.
+The relative class of the preferred differences also detects whether the
+simple active paths from a fixed reference to the target agree on a bit.
+When these paths select a common bit, every transcript weakly favours it
+and each reveal can only increase its odds, at all strengths with the
+given signs and support. The current and full log odds then attain the
+two extremes in Heckett's oscillation over completions. When two paths
+disagree, varying the strengths realizes any prescribed positive full odds.
+A coverage argument determines which move budgets guarantee the full odds
+under optimal play.
+At every remaining legal budget the worst-case log-odds error is unbounded,
+even with a uniform field and identical agreement-favouring pairs.
+\end{abstract}
+\maketitle
+
+\section*{Introduction}
+
+In Alexander Heckett's factor-graph debate, revealing a claim tells the
+judge which variable to include. Its truth value is still unknown. The judge
+sums over the visible variables using the factors whose arguments have all
+appeared. Heckett asks how closely the resulting odds under optimal play
+approximate the odds at full disclosure. His bounds use the range of
+log odds over all transcripts containing a connected set of claims,
+called a core. A player who can reveal that core can use its range to
+bound the game error~\cite{Heckett,Companion}. We express the judge's
+odds as a ratio of masses in relative cohomology. This gives an exact
+rule for updating the odds after a reveal. It also identifies instances
+in which the core and the full transcript attain the two extremes in
+Heckett's range.
+
+A single neighbour can reverse a verdict. Give the target \(t\) weights
+\((3,4)\) for its two bits and its neighbour \(u\) weights \((3,1)\).
+Let their pair factor give weight \(3\) to agreement and \(1\) to
+disagreement. With only \(t\) visible, the odds for zero are \(3/4\).
+After \(u\) appears, summing over its bit contributes \(10\) at \(t=0\)
+and \(6\) at \(t=1\). Thus the new odds are \((3/4)(10/6)=5/4\).
+The factor \(5/3\) measures what this reveal does to the verdict.
+To interpret it, we need a description in which comparisons visible
+before and after the reveal can be related.
+
+The two target values supply the boundary condition for that description.
+Write every table as weighted comparisons between pairs of bits, using
+a reference bit fixed at zero for comparisons to an absolute value.
+A vertex labeling assigns a difference to each comparison edge. These
+differences sum to zero around every cycle. Along a path from the reference
+to the target, their sum is the target bit. Ordinary cohomology tests
+cycle consistency. Passing to cohomology relative to the two endpoints
+also retains the path sum that distinguishes the judge's two verdicts.
+
+This gives an exact representation of Heckett's judge. On a transcript
+\(S\), sample the edge differences independently according to their
+comparison weights, and let \(\mu_S\) be the distribution of their relative
+class. Write \(0\) and \(\lambda_S\) for the classes compatible with
+target bits zero and one. Theorem~\ref{thm:judge} gives
+\[
+                       O(S)=\frac{\mu_S(0)}{\mu_S(\lambda_S)}.
+\]
+Under restriction, a pattern compatible on a larger transcript is still
+compatible on the smaller one. For each target bit we can therefore ask
+what fraction of the previously compatible patterns survive a reveal.
+The ratio of these two probabilities is the odds multiplier, including
+the \(5/3\) in the example above (Theorem~\ref{thm:revelation}).
+
+The same boundary condition answers a different question when the
+cochain records the difference each edge \emph{prefers}. On the union
+of simple paths between the pins, signed-graph balance detects whether
+the preferences fit together~\cite{Harary}. Their relative class also
+records which target bit they favour. Ferromagnetic correlation
+inequalities turn this into an exact criterion for one bit to be weakly
+favoured on every transcript and for its odds to increase weakly under
+every reveal, uniformly over strengths with the given signs and support
+(Theorem~\ref{thm:balance}). On a balanced instance the current and
+full log odds are consequently the two endpoints of Heckett's completion
+interval. With conflicting paths, varying the strengths can produce
+any prescribed positive full odds.
+
+Knowing the direction of an update leaves its size open. To return
+to Heckett's game, we fix the claim graph and ask what the move budget
+alone guarantees when all positive tables may vary. The error is
+always zero if play exhausts the graph or each player has enough
+turns to reveal every other vertex in the target component. A homogeneous
+agreement model makes the error unbounded at every remaining legal
+budget (Theorem~\ref{thm:budget}). Finally, when the tables are given
+by approximations, the game value can be computed to any accuracy.
+Listing every optimal move also requires deciding which children tie
+at that value (Appendix~\ref{sec:computation}).
+
+\section{Heckett's judge on a transcript}\label{sec:judge}
+
+The change from \(3/4\) to \(5/4\) uses the same summation rule at both
+stages. What changes is the set of factors in the sum. This dependence
+on visibility is the part of Heckett's model that the cohomological
+formulation must preserve.
+
+\begin{definition}[Factor model and transcript]\label{def:model}
+The \textbf{claim graph} is a finite simple undirected graph \(G=(V,E)\)
+with a target \(t\in V\). Bits take values in the two-element field
+\(\F=\{0,1\}\). Each vertex has a positive unary table
+\(U_v\colon\F\to\R_{>0}\), and each edge has a positive pair table
+\(W_{uv}\colon\F^2\to\R_{>0}\), with \(W_{vu}(j,i)=W_{uv}(i,j)\).
+A missing unary table is the constant one. Bit \(0\) means true.
+A \textbf{transcript} is a set \(t\in S\subseteq V\). A reveal adjoins
+one unused vertex. Write \(E(S)\) for the edges of \(G\) with both
+endpoints in \(S\).
+\end{definition}
+
+For a visible assignment \(s\), multiply the entries selected by its bits.
+To compare the target values, sum those weights with the target fixed at
+each \(i\in\F\). The two \emph{pinned partition sums} are
+\begin{equation}\label{eq:pinned}
+ Z_{S,i}=\sum_{\substack{s\in\F^S\\s_t=i}}
+          \prod_{v\in S}U_v(s_v)\prod_{uv\in E(S)}W_{uv}(s_u,s_v).
+\end{equation}
+Their ordered ratio is the judge's verdict. We use the projective point,
+the odds for zero, and their logarithm in the respective forms
+\[
+ \judge(S)=[Z_{S,0}:Z_{S,1}],\qquad O(S)=Z_{S,0}/Z_{S,1},
+ \qquad L_S=\log O(S).
+\]
+A common positive scalar cancels, so rescaling a table preserves the
+odds. For positive representatives \([a:b]\le[c:d]\) exactly when
+\(ad\le bc\). Positive \(L_S\) favours zero and negative \(L_S\) favours
+one. A reveal from \(S\) to \(T\) gives a \emph{strict reversal} when
+\(L_SL_T<0\).
+
+\begin{example}[When the one-edge verdict reverses]\label{ex:hidden-field}
+Keep the neighbour and pair table from the introduction and give \(t\)
+weights \((a,b)\). If \(r=a/b\), the singleton odds are \(r\) and the full
+odds are \(5r/3\). For \(0<r<1\) the target initially favours one. The
+reveal reverses that preference precisely for \(3/5<r<1\). At \(r=3/5\)
+the full verdict is tied, and at \(r=1/2\) the odds rise only to \(5/6\).
+\end{example}
+
+The direction of this reveal is already determined by the new
+comparisons. The location of the crossing also depends on the old odds.
+To track both effects we must record what each factor compares and
+which reveal makes that comparison visible.
+
+\section{From factor tables to edge differences}\label{sec:comparisons}
+
+A unary table compares its bit to zero. A pair table can also favour one
+value at either endpoint, in addition to favouring agreement or disagreement
+between them. Separating these three effects puts all the tables into
+coordinates that an edge cochain can record.
+
+\begin{lemma}[Three comparisons in a pair table]\label{lem:table}
+Every positive pair table, in entry order \(00,01,10,11\), has a
+unique expression \(W_{00}(1,bc,ac,ab)\) with \(a,b,c>0\).
+\end{lemma}
+\begin{proof}
+Divide by \(W_{00}\) and call the last three entries \(p,q,r\).
+The equations \(bc=p,\ ac=q,\ ab=r\) give
+\[
+ a=\sqrt{qr/p},\qquad b=\sqrt{pr/q},\qquad c=\sqrt{pq/r}.
+\]
+Substitution recovers \(p,q,r\), and positivity fixes each square root uniquely.
+\end{proof}
+
+Adjoin a reference vertex \(g\) of bit zero. A comparison edge with
+weight \(z_e>0\) contributes \(1\) at equal endpoint bits and \(z_e\)
+at unequal bits. The factorization above gives the following graph.
+
+\begin{construction}[Tagged comparison graph]\label{def:graph}
+The comparison multigraph \(K_V\) has vertices \(\{g\}\cup V\) and
+distinguished vertices, or \emph{pins}, \(g,t\).
+\begin{enumerate}
+\item \textbf{Attach and tag the factor edges.}
+Each factor contributes the following edges, retaining parallel edges
+from different factors.
+The tag \(\supp(e)\) specifies which claim vertices must be visible
+before the factor enters.
+\[
+ \begin{array}{c|c|c|c}
+ \text{source factor}&\text{comparison edges}&\text{weights }z_e&
+                                   \text{tag of each edge}\\ \hline
+ U_v & gv & U_v(1)/U_v(0)&\{v\}\\
+ W_{uv}=W_{00}(1,bc,ac,ab)&gu,\ gv,\ uv&a,\ b,\ c&\{u,v\}
+ \end{array}
+\]
+
+\item \textbf{Restrict to a transcript.}
+The graph \(K_S\) has vertices \(\{g\}\cup S\) and all edges whose tags
+are contained in \(S\). Its \emph{active graph} \(K_S^\circ\) retains
+all these vertices and just the edges of weight different from one.
+
+\item \textbf{Recover the assignment weight.}
+Extend a visible assignment by \(s_g=0\) and write
+\(ds(uv)=s_u\oplus s_v\), with addition in \(\F\). At bits \(i,j\)
+the three edges of a pair contribute \(a^i b^j c^{i\oplus j}\).
+Consequently the original assignment weight in~\eqref{eq:pinned} is
+\begin{equation}\label{eq:comparison-weight}
+ \kappa_S\prod_{e\in E(K_S)}z_e^{ds(e)},\qquad
+ \kappa_S=\prod_{v\in S}U_v(0)\prod_{uv\in E(S)}W_{uv}(0,0).
+\end{equation}
+Exponents take the integer values zero and one.
+
+\item \textbf{Invert the comparison coordinates.}
+These weights are independent coordinates after each table is divided by
+its first entry. The inverse sends \(z\) to \((1,z)\) and \(a,b,c\) to
+\((1,bc,ac,ab)\).
+\end{enumerate}
+\end{construction}
+
+Figure~\ref{fig:triangle} shows the active edges in the opening example.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,
+ vertex/.style={circle,draw,fill=white,inner sep=1pt,minimum size=17pt},
+ weight/.style={font=\small,inner sep=2pt}]
+  \node[vertex] (a) at (0,0) {\(t\)};
+  \node[vertex] (b) at (2.25,0) {\(u\)};
+  \draw (a) -- (b);
+  \node at (1.125,-.78) {\small Claim graph};
+  \node[vertex] (g) at (4.1,0) {\(g\)};
+  \node[vertex] (t) at (6.95,0) {\(t\)};
+  \node[vertex] (u) at (5.525,1.03) {\(u\)};
+  \draw[thick] (g) -- node[weight,below]{\(4/3\)} (t);
+  \draw[thick,dashed] (g) -- node[weight,above left]{\(1/3\)} (u);
+  \draw[thick,dashed] (u) -- node[weight,above right]{\(1/3\)} (t);
+  \node at (5.525,-.78) {\small Active comparison graph};
+\end{tikzpicture}
+\caption{One claim edge gives two competing routes to the target in
+the opening example. The solid edge, visible at \(\{t\}\), favours
+disagreement. Revealing \(u\) adds both dashed edges. Each favours
+agreement, so their path favours target bit zero.}\label{fig:triangle}
+\end{figure}
+
+Why attach a tag to an edge whose endpoints are already named?
+With neutral unaries, take the pair
+\(W_{tu}=\bigl(\begin{smallmatrix}2&2\\1&1\end{smallmatrix}\bigr)\).
+Its only active comparison is \(gt\), although its tag is \(\{t,u\}\).
+The singleton odds are one and revealing \(u\) changes them to two.
+Moving the row factor to \(U_t=(2,1)\) and setting \(W_{tu}\equiv1\)
+preserves every full joint weight. Now the singleton odds are already
+two. An edge's endpoints specify what it compares. Its tag specifies
+when that comparison enters the judge's sum.
+
+The construction also gives canonical inclusions \(K_S\subseteq K_T\)
+for \(S\subseteq T\). To see this directly, let \(B_S\) be the discrete
+graph on \(\{g\}\cup S\) and let \(D_f\) be the discrete vertex graph of
+the edge or triangle \(Q_f\) supplied by factor \(f\). In multigraphs,
+\[
+ K_S=B_S\amalg_{\coprod_{\supp(f)\subseteq S}D_f}
+                  \coprod_{\supp(f)\subseteq S}Q_f .
+\]
+A map out of this pushout consists of maps on \(B_S\) and the \(Q_f\)
+agreeing on the \(D_f\). Relabeling vertices or including one transcript
+in another thus respects the factor edges. In particular, edge differences
+on a larger transcript restrict to differences on the smaller one.
+It remains to determine which choices of differences contribute to a
+given target value.
+
+\section{The judge in relative cohomology}\label{sec:classes}
+
+On the triangle in Figure~\ref{fig:triangle}, choose the difference
+on each edge independently. The two edges through \(u\) might then
+prescribe a different target bit from the direct edge \(gt\). Even
+when all three choices are consistent, they might prescribe the
+wrong bit for the pinned sum under consideration. This gives two
+conditions on a contributing pattern of differences. It must come
+from vertex labels, and those labels must take specified values at
+the pins. Relative cohomology tests the two conditions together.
+
+A single edge \(gt\) explains why the boundary matters. Either edge
+bit is the difference of some vertex labeling, so ordinary
+\(H^1\) vanishes on this graph. Yet with \(g=0\), edge bit zero forces
+\(t=0\) and edge bit one forces \(t=1\). Their weights are \(1\)
+and \(z_{gt}\), and the judge's odds are \(1/z_{gt}\). Fixing the
+labels at both ends preserves exactly the distinction the judge uses.
+
+\subsection{Which edge differences fit the boundary?}\label{def:relative}
+The criterion applies to any finite graph \(K\), a set of boundary
+vertices \(D\), and an abelian group \(A\). Orient each edge and put
+\(du(vw)=u(w)-u(v)\) in the direction \(v\) to \(w\).
+Changes of internal labels are the vertex cochains that vanish on
+\(D\). Write \(C^0(K,D;A)\) for this subgroup of \(A^{V(K)}\) and
+\(C^1(K;A)=A^{E(K)}\) for the edge cochains. Since a graph has no
+two-cells, the relative groups are
+\[
+ H^0(K,D;A)=\ker(d|_{C^0(K,D;A)}),\qquad
+ H^1(K,D;A)=C^1(K;A)/dC^0(K,D;A).
+\]
+For a boundary labeling \(b\in A^D\), choose any vertex extension
+\(\widetilde b\). Its class \(\delta_{K,D}b=[d\widetilde b]\) is
+independent of the extension, since two extensions differ by a
+cochain vanishing on \(D\). This is the connecting map of the
+pair~\cite[\S3.1]{Hatcher}.
+
+\begin{lemma}[A prescribed boundary]\label{lem:pinned}
+A cochain \(c\in C^1(K;A)\) is the difference \(ds\) of a labeling
+with \(s|_D=b\) if and only if \([c]=\delta_{K,D}b\).
+When solutions exist they form a torsor for \(H^0(K,D;A)\).
+\end{lemma}
+\begin{proof}
+Write \(s=\widetilde b+u\). Then \(s|_D=b\) and \(ds=c\) hold
+exactly when \(u\) is a relative zero-cochain with
+\(du=c-d\widetilde b\).
+This last equation is solvable exactly when \([c]=[d\widetilde b]
+=\delta_{K,D}b\).
+
+Two solutions differ by a constant on each component, zero on
+components meeting \(D\). These are precisely the elements of
+\(H^0(K,D;A)\), and their translations act freely and transitively
+on the set of solutions.
+\end{proof}
+
+For the judge, take \(A=\F\), \(D=\{g,t\}\), and
+\(\lambda_K=\delta_{K,D}(0,1)=[d\mathbf1_{\{t\}}]\). With \(g\) fixed
+at zero, the two bits of \(t\) therefore select the relative classes
+\(0\) and \(\lambda_K\). When the pins are joined these classes are
+distinct and constitute the kernel of \(H^1(K,D;\F)\to H^1(K;\F)\).
+Indeed, an absolute primitive can be translated to vanish at \(g\),
+leaving its value at \(t\) as the only boundary choice. A constant on
+the pin component has equal endpoint values. When the pins are
+disconnected a componentwise constant can take boundary values
+\((0,1)\), so \(\lambda_K=0\). Both bits then select the same class.
+
+\subsection{The two coefficients of the pinned sum}\label{def:enumerator}
+Each edge has two possible differences, with weights \(1,z_e\).
+Multiplying these choices in the group algebra collects the weight
+of every pattern in its relative class. Use the full tagged graph
+across transcripts, or delete its unit edges consistently before
+restriction. Both conventions give the assignment weights
+in~\eqref{eq:comparison-weight}.
+
+Write \(H_S=H^1(K_S,D;\F)\), \(\lambda_S=\lambda_{K_S}\), and
+\(\bar e\) for the class of the indicator of edge \(e\). With
+\(X^\gamma X^\nu=X^{\gamma+\nu}\), define the enumerator and its
+coefficients by
+\begin{equation}\label{eq:enumerator}
+ \mathcal E_S=\prod_{e\in E(K_S)}(1+z_eX^{\bar e}),\qquad
+ c_\gamma(\mathcal E_S)=[X^\gamma]\mathcal E_S .
+\end{equation}
+Choosing the term \(z_eX^{\bar e}\) records difference one on \(e\).
+The coefficient sum is \(\prod_e(1+z_e)\). Dividing by it gives the
+law \(\mu_S\) of the relative class when each edge independently takes
+difference one with probability \(z_e/(1+z_e)\). The boundary criterion
+identifies the two coefficients needed for the judge.
+
+\begin{mainthm}[Heckett's judge in relative cohomology]\label{thm:judge}
+Let \(k_S\) count the connected components of \(K_S\) disjoint from
+\(D\). For each \(i\in\F\),
+\[
+ Z_{S,i}=\kappa_S\,2^{k_S}c_{i\lambda_S}(\mathcal E_S),\qquad
+ \judge(S)=[c_0(\mathcal E_S):c_{\lambda_S}(\mathcal E_S)] .
+\]
+In particular, the odds are \(O(S)=\mu_S(0)/\mu_S(\lambda_S)\).
+\end{mainthm}
+\begin{proof}
+In~\eqref{eq:enumerator}, choosing the second term exactly where
+\(b(e)=1\) places the monomial \(\prod_e z_e^{b(e)}\) in class \([b]\).
+By Lemma~\ref{lem:pinned}, a cochain is realized with pins
+\((0,i)\) exactly when its class is \(i\lambda_S\).
+
+There is one independent choice of bit on each component disjoint
+from \(D\). Every cochain in the selected class therefore has
+\(2^{k_S}\) primitives with the prescribed pins.
+Equation~\eqref{eq:comparison-weight} supplies the scalar
+\(\kappa_S\) in \(Z_{S,i}\). The common factor \(\kappa_S2^{k_S}\)
+cancels from the projective judge.
+\end{proof}
+
+The unpinned counterpart is the cut-space weight enumerator for the
+Ising partition function~\cite{Farr}. Here relative cohomology splits
+the count according to the prescribed target value. The weights of
+the resulting classes still depend on the tables. Their behavior as
+the transcript grows is what turns the representation into an update law.
+
+\subsection{What survives a reveal?}\label{sec:reveal}\label{def:extension}
+Suppose \(S\subseteq T\). A pattern that fits the pins on \(S\) can
+cease to fit them when new edges impose further constraints. To
+measure the effect, we need to know what happens to the class law
+when those new edges are forgotten. Every new edge contributes the
+same factor \(1+z_e\) to the restricted enumerator, so this factor
+disappears on normalization.
+
+\begin{proposition}[Restriction of the class law]\label{prop:restriction}
+Let \(S\subseteq T\) be transcripts. Restriction gives a map
+\(r_{TS}\colon H_T\to H_S\) carrying \(\lambda_T\) to \(\lambda_S\).
+On group algebras,
+\begin{equation}\label{eq:restriction}
+ (r_{TS})_*\mathcal E_T=
+ \left(\prod_{e\in E(K_T)\setminus E(K_S)}(1+z_e)\right)\mathcal E_S .
+\end{equation}
+The normalized coefficient laws are compatible, namely
+\[
+ \mu_S(\gamma)=\frac{c_\gamma(\mathcal E_S)}
+                     {\prod_{e\in E(K_S)}(1+z_e)},\qquad
+ (r_{TS})_*\mu_T=\mu_S .
+\]
+\end{proposition}
+\begin{proof}
+Restriction commutes with endpoint differences and preserves vertex
+cochains vanishing at the pins. It therefore induces \(r_{TS}\) on the
+quotient and carries \(\lambda_T\) to \(\lambda_S\).
+The relative vertex and edge cochains are presheaves on the transcript
+poset, and their differential has objectwise cokernel~\cite[Tag~03A6]{StacksPresheaves}.
+Thus \(r_{SS}=1\) and \(r_{US}=r_{TS}r_{UT}\) for \(S\subseteq T\subseteq U\).
+
+The induced group-algebra map sends \(X^\gamma\) to
+\(X^{r_{TS}\gamma}\). A forgotten edge has class zero after restriction
+and contributes \(1+z_e\). A retained edge keeps its original factor.
+Multiplication gives~\eqref{eq:restriction}.
+Divide by the total masses. The extra factors \(1+z_e\) cancel,
+giving \((r_{TS})_*\mu_T=\mu_S\).
+\end{proof}
+
+\begin{construction*}[Extension probabilities for a reveal]
+There is a common probability space for all these restrictions.
+\begin{enumerate}
+\item \textbf{Sample the edge differences.}
+Choose the full edge bits \(b(e)\) independently with product law
+\[
+ \nu_V=\bigotimes_{e\in E(K_V)}\frac{\delta_0+z_e\delta_1}{1+z_e},
+\]
+where \(\delta_j\) is the point mass at \(j\).
+Restrict \(b\) to \(K_S\) and pass to its class in \(H_S\).
+By~\eqref{eq:enumerator} this class has law \(\mu_S\).
+
+\item \textbf{Select the event for each target bit.}
+For \(i\in\F\) let \(A_S^i=\{[b|_{K_S}]=i\lambda_S\}\).
+By Lemma~\ref{lem:pinned} this is the event that the sampled
+differences admit a labeling of \(S\) with pins \((0,i)\).
+It has positive probability, since any vertex labeling with these
+pins produces a cochain of positive weight.
+
+\item \textbf{Condition on compatibility at the earlier transcript.}
+A compatible labeling on \(T\) restricts to one on \(S\), so
+\(A_T^i\subseteq A_S^i\).
+The conditional probability
+\begin{equation}\label{eq:extension}
+                  q_i(S,T)=\Pr(A_T^i\mid A_S^i)
+\end{equation}
+measures the fraction of the old boundary event that survives the
+reveal.
+\end{enumerate}
+\end{construction*}
+
+The judge compares the two fractions.
+
+\begin{theorem}[Revelation law]\label{thm:revelation}
+For transcripts \(S\subseteq T\subseteq U\) and \(i\in\F\),
+\[
+ q_i(S,T)=\frac{\mu_T(i\lambda_T)}{\mu_S(i\lambda_S)},\qquad
+ q_i(S,U)=q_i(S,T)q_i(T,U),\qquad
+ \frac{O(T)}{O(S)}=\frac{q_0(S,T)}{q_1(S,T)} .
+\]
+\end{theorem}
+\begin{proof}
+The inclusion \(A_T^i\subseteq A_S^i\) gives
+\(q_i(S,T)=\mu_T(i\lambda_T)/\mu_S(i\lambda_S)\). By
+Proposition~\ref{prop:restriction}, the denominator also equals the sum
+of \(\mu_T(\gamma)\) over the fibre \(r_{TS}\gamma=i\lambda_S\).
+Multiplication of the ratios for \(S\subseteq T\) and
+\(T\subseteq U\) cancels the intermediate mass. This proves
+\(q_i(S,U)=q_i(S,T)q_i(T,U)\).
+By Theorem~\ref{thm:judge}, the odds on each transcript are the ratio
+of its two boundary masses. Applying the first identity for each pin
+value gives \(O(T)/O(S)=q_0(S,T)/q_1(S,T)\).
+\end{proof}
+
+The multiplier \(5/3\) in the introduction now has a probabilistic
+interpretation. On the active triangle the old direct-edge difference
+is prescribed by the target bit \(i\). The two new differences must
+sum to that same bit, and each is zero with probability \(3/4\).
+Independence gives
+\[
+ q_0(\{t\},V)=(3/4)^2+(1/4)^2=5/8,\qquad
+ q_1(\{t\},V)=2(3/4)(1/4)=3/8 .
+\]
+The ratio of the two probabilities is \(5/3\), carrying the old
+odds \(3/4\) to \(5/4\).
+Each of the two unit edges of the pair adds a fair bit whose value
+is prescribed by the pins and the active bits. The probabilities become
+\(5/32\) and \(3/32\), leaving their ratio \(5/3\).
+
+When an old pattern has several compatible labelings, survival requires
+that at least one extend to the larger graph.
+Appendix~\ref{app:class-details} identifies all such labelings and gives
+the common probability factor contributed by neutral edges.
+
+For a fixed set of tables we can now recover the odds at every
+transcript and compare any two of them. The triangle calculation
+also suggests a question about an entire family of tables. If the
+edges keep their preferred differences while their strengths vary,
+when must every reveal favour the same target bit?
+
+\section{When every reveal reinforces the same verdict}\label{sec:balance}
+
+The class law gives the odds at the weights actually supplied to the
+judge. To find a direction that survives every change of strength,
+we now attach a different cochain to the comparison graph. On each
+active edge it records the difference that the table favours. A cycle
+with inconsistent preferences might lie in a branch attached far from
+the target. Before testing the cohomology class of the preferences,
+we must determine which edges can affect the odds at all.
+
+\subsection{Removing comparisons that cannot change the odds}
+For a weighted comparison graph \(K\) let \(O_K\) denote its pinned
+sum at \((g,t)=(0,0)\) divided by the sum at \((0,1)\). By
+\eqref{eq:comparison-weight}, \(O(S)=O_{K_S}=O_{K_S^\circ}\).
+Write \(P(K)\) for the two pins together with the union of all simple
+paths between them. A simple path has no repeated vertex. We first
+identify the cancellation that makes this path support sufficient.
+
+\begin{lemma}[Gluing at the boundary]\label{lem:gluing}
+Let \(K=L\cup M\) be a union of edge-disjoint graphs with both pins in
+\(L\), and put \(B=V(L)\cap V(M)\). If \(|B|\le1\), then \(O_K=O_L\).
+If \(B=\{g,t\}\), then \(O_K=O_LO_M\).
+\end{lemma}
+\begin{proof}
+Labelings of \(K\) form the fibre product of the labelings of \(L\)
+and \(M\) over \(\F^B\). For a fixed labeling of \(L\), summation
+over \(V(M)\setminus B\) multiplies its weight by the partition sum of
+\(M\) with the induced boundary bits.
+
+For \(B=\varnothing\), this multiplier is independent of the
+labeling of \(L\) and cancels from \(O_K\).
+For \(B=\{v\}\), flipping every bit of \(M\) pairs its two boundary
+fibres without changing any weight. The multiplier is again constant,
+so \(O_K=O_L\).
+For \(B=\{g,t\}\) the multiplier is the pinned sum of \(M\) at the
+specified pin values. Taking the ratio gives \(O_K=O_LO_M\).
+\end{proof}
+
+A branch attached at one vertex therefore contributes the same factor
+to both target values. The following result identifies all such branches
+and shows that each remaining edge can affect the verdict.
+
+\begin{theorem}[Dependence on an edge]\label{thm:path}
+For every finite weighted comparison multigraph \(K\),
+\(O_K=O_{P(K)}\). Given an edge \(e\), there exist positive weights
+on the other edges for which \(O_K\) is nonconstant in \(z_e\)
+if and only if \(e\in E(P(K))\).
+\end{theorem}
+\begin{proof}
+A loop contributes one. If the pins are disconnected, flipping the
+component of \(t\) interchanges the pinned sums and
+\(O_K=O_{P(K)}=1\). Otherwise put \(Q=P(K)\).
+\begin{enumerate}
+\item \textbf{Link two vertices of the support to opposite pins.}
+We first show that
+any two distinct vertices \(u,v\) of \(Q\) can be linked to different
+pins by vertex-disjoint paths. Choose a simple pin-to-pin path through
+\(u\). If it also contains \(v\), its two outer segments suffice,
+allowing either segment to have length zero.
+If \(v\) is off the first path, follow a simple pin-to-pin path through
+\(v\) in both directions to its first contacts with the first path. The
+contacts are distinct. Choose a contact \(w\ne u\), use the disjoint
+outer segments of the first path ending at \(u,w\), and extend the latter
+from \(w\) to \(v\). Its interior beyond \(w\) avoids the first path,
+so the two links remain disjoint.
+
+\item \textbf{Remove the components outside the support.}
+The two links turn any \(u\)-to-\(v\) path with interior outside \(Q\)
+into part of a simple pin-to-pin path. Every nonloop edge between
+vertices of \(Q\) therefore lies in \(Q\). A component outside \(Q\)
+can have at most one neighbour in \(Q\).
+Apply Lemma~\ref{lem:gluing} to each outside component together with
+its edges to \(Q\). This gives \(O_K=O_Q\).
+
+\item \textbf{Isolate a path through the chosen edge.}
+For \(e\in E(Q)\), choose a simple pin-to-pin path \(p\) through \(e\)
+and give all edges outside \(p\) weight one.
+Along \(p\) the row vector \((1,0)\) is multiplied successively by
+\(\bigl(\begin{smallmatrix}1&z_f\\z_f&1\end{smallmatrix}\bigr)\).
+Each matrix multiplies the sum of the entries by \(1+z_f\) and their
+difference by \(1-z_f\). Taking the ratio gives
+\begin{equation}\label{eq:path-bias}
+ \frac{O_p-1}{O_p+1}=\prod_{f\in E(p)}x_f,\qquad
+ x_f=\frac{1-z_f}{1+z_f}.
+\end{equation}
+Set every other path weight to \(1/2\). The bias is then a nonzero
+constant times \(x_e\), so the odds are nonconstant in \(z_e\).\qedhere
+\end{enumerate}
+\end{proof}
+
+\subsection{The class of the preferred differences}\label{def:preference}
+On a single path, the product in~\eqref{eq:path-bias} gives the sign
+of the endpoint bias. A comparison of weight \(z_e<1\) favours equal
+bits and one of weight \(z_e>1\) favours unequal bits. Follow the path
+from \(g=0\). Each preferred difference of one changes the preferred
+endpoint bit. The question for several paths is whether they all
+prescribe the same bit at \(t\).
+
+\begin{construction*}[The relative preference class]
+\leavevmode
+\begin{enumerate}
+\item \textbf{Record the preferred differences.}
+Fix the active edges of \(K_V\). For each such edge set
+\[
+ \alpha(e)=\mathbf1\{z_e>1\},\qquad \rho_e=|\log z_e|,\qquad
+ y_e=e^{-\rho_e}.
+\]
+Add the edge values \(\alpha(e)\) in \(\F\) along the chosen path or
+cycle. Their sum is its \textbf{preferred parity}.
+
+\item \textbf{Vary the strengths at fixed signs and support.}
+A \textbf{sign and support stratum} fixes the active edges and their
+\(\alpha\). Every \(\rho\in\mathcal R=(0,\infty)^{E(K_V^\circ)}\)
+is realized by \(z_e=\exp((2\alpha(e)-1)\rho_e)\) on active edges
+and \(z_e=1\) elsewhere.
+Divide each edge weight by its value at the preferred parity. Its
+factor becomes \(y_e^{ds(e)\oplus\alpha(e)}\). Write \(L_S(\rho)\)
+for the resulting log odds.
+
+\item \textbf{Form the class with both pins fixed.}
+Put \(P=P(K_V^\circ)\) and \(D=\{g,t\}\). The signing \(\alpha\) is
+one preferred edge pattern, whether or not any labeling realizes it.
+Its \emph{relative preference class} \(a_P=[\alpha|_P]\) belongs to
+the same kind of quotient that counted compatible patterns in
+Theorem~\ref{thm:judge},
+\[
+ H^1(P,D;\F)=\F^{E(P)}/d\{u\in\F^{V(P)}:u|_D=0\}.
+\]
+Switching the bit names at internal vertices adds a relative
+coboundary. Switching the target itself adds
+\(\lambda_P=[d\mathbf1_{\{t\}}]\) and exchanges the two verdicts.
+The absolute class forgets this distinction.
+\end{enumerate}
+\end{construction*}
+
+Call \(P\) \emph{balanced} if every cycle has preferred parity zero. When the
+pins are joined the zero absolute class has two relative lifts.
+By Lemma~\ref{lem:pinned}, \(a_P=i\lambda_P\) means that a labeling
+with target bit \(i\) satisfies every preferred comparison on \(P\).
+The judge, however, sums over every labeling, including those that
+violate some preferences. To conclude that every reveal reinforces
+the same verdict, one has to pass from compatibility of a single
+pattern to an inequality between the two sums.
+
+\begin{mainthm}[Balance and monotone revelation]\label{thm:balance}
+Suppose \(g\) and \(t\) are joined in \(K_V^\circ\). The following
+conditions are equivalent.
+\begin{enumerate}
+\item\label{it:balance} The absolute image of \(a_P\) vanishes in
+\(H^1(P;\F)\), or equivalently \(a_P\in\{0,\lambda_P\}\).
+\item\label{it:parity} All simple \(g\)-to-\(t\) paths in \(K_V^\circ\)
+have the same preferred parity.
+\item\label{it:verdict} There is \(i\in\F\) such that
+\((-1)^i L_V(\rho)>0\) for every \(\rho\in\mathcal R\).
+\item\label{it:direction} There is \(\eta\in\{-1,1\}\) such that for
+every \(\rho\in\mathcal R\) and all transcripts \(S\subseteq T\),
+\[
+                       0\le \eta L_S(\rho)\le \eta L_T(\rho).
+\]
+\end{enumerate}
+In this case \(a_P=i\lambda_P\), the common path parity is \(i\),
+and \(\eta=(-1)^i\). Strict movement is determined by the later
+active graph. Writing \(P_T=P(K_T^\circ)\), we have
+\[
+ \eta L_T>\eta L_S
+ \quad\Longleftrightarrow\quad E(P_T)\setminus E(K_S^\circ)\ne\varnothing .
+\]
+If the pins are joined and the conditions fail, the full log odds range
+over \(\R\). More precisely, the full odds map in the penalties
+\(y_e\in(0,1)\) admits a rational right inverse on \((0,\infty)\).
+Every positive rational odds value is consequently realized by positive
+rational normalized tables on this stratum. If the pins are disconnected,
+every transcript has log odds zero at all strengths.
+\end{mainthm}
+
+\subsection{How the parity criterion controls the odds}
+The proof has a combinatorial and an analytic part. Common path
+parity supplies a labeling that changes every preference on \(P\)
+into agreement. After that change of coordinates, revealing a
+comparison increases a ferromagnetic coupling. A lower bound on the
+resulting change of correlation determines exactly when the update
+is strict. For conflicting parities, a separate construction tunes
+one comparison to realize prescribed odds.
+
+\begin{lemma}[Path parities and the relative lift]\label{lem:parity}
+If \(P=P(K_V^\circ)\) is connected, all simple pin-to-pin paths have
+parity \(i\) if and only if \(a_P=i\lambda_P\). The absolute image of
+\(a_P\) vanishes exactly when \(P\) is balanced. The two relative
+lifts of the zero absolute class are \(0\) and \(\lambda_P\), and they
+are distinct.
+\end{lemma}
+\begin{proof}
+\leavevmode
+\begin{enumerate}
+\item \textbf{Express a cycle as the difference of two paths.}
+Take a simple cycle \(C\) in \(P\) and a simple pin-to-pin path using
+one of its edges. Keep the path before its first contact with \(C\)
+and after its last. The contacts are distinct, and the two arcs of \(C\)
+give two simple pin-to-pin paths with symmetric difference \(C\).
+This also works for a cycle of parallel edges.
+If the two paths have equal parity, adding their parities gives zero
+on \(C\). Common path parity therefore forces every cycle sum to vanish.
+
+\item \textbf{Integrate the signing on a spanning tree.}
+Root a spanning tree at \(g\) and let \(u(v)\) be the sum of \(\alpha\)
+along its tree path from \(g\). Then \(u(g)=0\) and \(du=\alpha\)
+on the tree.
+For each edge outside the tree, its fundamental cycle has sum zero
+exactly when \(du=\alpha\) on that edge. This either constructs an
+absolute primitive or exhibits a cycle of preferred parity one. Conversely, a coboundary
+sums to zero on every cycle.
+
+\item \textbf{Read the relative class from the value at the target.}
+For a primitive \(u\), the sum along any pin-to-pin path telescopes
+to \(u(t)\). Subtracting \(u(t)\mathbf1_{\{t\}}\) gives a switch
+vanishing at both pins, so \(a_P=u(t)\lambda_P\). Conversely, a signing
+in class \(i\lambda_P\) differs from \(i\,d\mathbf1_{\{t\}}\) by a
+relative coboundary and has parity \(i\) on every such path.
+An absolute primitive can be translated to vanish at \(g\), leaving
+only the two possibilities for \(u(t)\). Their relative classes are
+distinct. If \(\lambda_P=0\), a constant on connected \(P\) would
+take unequal values at its pins.\qedhere
+\end{enumerate}
+\end{proof}
+
+The primitive in this lemma fixes the direction in which to compare
+the boundary probabilities. For the inequality itself we need a fact
+about ferromagnetic spins. Their two-point function measures the
+probability of equal pin values minus the probability of unequal ones.
+The Griffiths--Kelly--Sherman (GKS) inequalities give weak
+monotonicity. A particular current supplies the strict lower bound.
+
+\begin{lemma}[Ferromagnetic two-point function]\label{lem:gks}
+Let \(\sigma\in\{-1,1\}^{V(K)}\) have probability proportional to
+\(\exp(\sum_{e=uv}J_e\sigma_u\sigma_v)\) on a finite graph, with
+\(J_e\ge0\). For distinct \(g,t\), the expectation
+\(m=\langle\sigma_g\sigma_t\rangle\) is nonnegative and nondecreasing
+in each \(J_e\). If a simple \(g\)-to-\(t\) path \(p\) contains \(e\), then
+\[
+ \partial_{J_e}m\ \ge\ \exp\!\left(-2\sum_f J_f\right)
+                           \prod_{f\in E(p)\setminus\{e\}}J_f .
+\]
+\end{lemma}
+\begin{proof}
+\leavevmode
+\begin{enumerate}
+\item \textbf{Differentiate the pin correlation.}
+The finite GKS inequality gives nonnegativity of \(m\) and
+monotonicity in each \(J_e\)~\cite[Theorem~3.49]{FriedliVelenik}.
+A loop contributes a constant to the energy. For \(e=uv\) with
+\(u\ne v\), differentiation gives
+\(\partial_{J_e}m=\Cov(\sigma_g\sigma_t,\sigma_u\sigma_v)\).
+Put \(A=\{u,v\}\) and \(B=\{g,t\}\).
+
+\item \textbf{Apply the switching lemma to the covariance.}
+For \(n\in\mathbb Z_{\ge0}^{E(K)}\) write
+\(w(n)=\prod_f J_f^{n_f}/n_f!\), let \(\partial n\) be its odd-degree
+vertices, and put \(Q=\sum_{\partial n=\varnothing}w(n)\), with \(0^0=1\).
+Products of exponential series dominate these sums and give absolute
+convergence. Expanding the exponential of each edge separately counts
+parallel edges separately.
+Switching the two spin moments~\cite[Lemma~3.1]{Currents} gives
+\[
+ Q^2\partial_{J_e}m=
+ \sum_{\substack{\partial n=A\triangle B\\\partial n'=\varnothing}}
+ w(n)w(n')\,\mathbf1\{u,v\text{ disconnected in }\supp(n+n')\}.
+\]
+Here \(\supp(n+n')\) consists of the edges of positive multiplicity.
+
+\item \textbf{Choose a current that gives the lower bound.}
+Take \(n'=0\) and put one unit of \(n\) on each edge of the two
+outer segments of \(p\setminus\{e\}\). The endpoints give
+\(\partial n=A\triangle B\), and the segments separate \(u,v\),
+even if one has length zero. This term contributes
+\(\prod_{f\in E(p)\setminus\{e\}}J_f\).
+Every other term is nonnegative, and \(Q\le\prod_f e^{J_f}\).
+Dividing the selected term by \(Q^2\) gives the stated derivative
+bound.\qedhere
+\end{enumerate}
+\end{proof}
+
+The two lemmas now apply simultaneously to every transcript. The tags
+matter at this point. Restricting the set of comparisons to \(P\) still
+leaves each comparison visible only when its original factor appears.
+
+\begin{proof}[Proof of Theorem~\ref{thm:balance}]
+\leavevmode
+\begin{enumerate}
+\item \textbf{Restrict to the path support and switch the signing.}
+Lemma~\ref{lem:parity} identifies conditions
+\textup{(\ref{it:balance})} and \textup{(\ref{it:parity})}.
+When they hold, choose a primitive \(u\) of \(\alpha|_P\) with
+\(u(g)=0\) and \(u(t)=i\).
+The intersection \(K_S^\circ\cap P\) contains every simple
+pin-to-pin path of \(K_S^\circ\), so Theorem~\ref{thm:path} gives it
+the same odds. Adjoin missing vertices as isolated to work on \(V(P)\)
+for every \(S\). Tags still refer to the original transcript, including
+any claim vertex outside \(P\).
+The simultaneous switch \((s,\alpha)\mapsto(s+u,\alpha+du)\)
+preserves each normalized factor. When the switch fixes both pins it
+preserves each boundary sum. Thus representatives of the same relative
+class on \(P\) give identical transcript odds at fixed strengths.
+
+\item \textbf{Read the direction of each reveal from the pin correlation.}
+For our chosen \(u\) the switched signing is zero and the target bit
+becomes \(s_t+i\). With \(\sigma_v=(-1)^{s_v+u(v)}\) the visible
+edges give a zero-field Ising measure with couplings
+\[
+ J_e(S)=\tfrac12\rho_e\,\mathbf1\{\supp(e)\subseteq S\}
+ \qquad(e\in E(P)).
+\]
+We can free the spin at \(g\) because flipping all spins preserves
+\(\sigma_g\sigma_t\). Its expectation is consequently
+\begin{equation}\label{eq:spin-bias}
+ \langle\sigma_g\sigma_t\rangle_S
+   =(-1)^i\frac{Z_{S,0}-Z_{S,1}}{Z_{S,0}+Z_{S,1}}
+   =(-1)^i\tanh(L_S/2).
+\end{equation}
+
+A reveal increases couplings coordinatewise. Lemma~\ref{lem:gks}
+and the strict increase of \(\tanh\) give condition
+\textup{(\ref{it:direction})} with \(\eta=(-1)^i\).
+On a single full active path the switched correlation is a product of
+positive factors by~\eqref{eq:path-bias}. Turning on the rest preserves
+this lower bound. The full sign is strict, giving condition
+\textup{(\ref{it:verdict})} and determining \(\eta\).
+
+\item \textbf{Identify when a reveal is strict.}
+If every edge of \(P_T\) already appears at \(S\), the two path
+supports agree and Theorem~\ref{thm:path} gives equal odds.
+Otherwise choose a new edge \(e\) on a simple pin-to-pin path \(p\)
+in \(P_T\). Increase all other new couplings first. When \(J_e\)
+begins to increase, every other edge of \(p\) already has its positive
+coupling at \(T\).
+Integrate the derivative estimate in Lemma~\ref{lem:gks} from
+\(0\) to \(J_e(T)\) and use~\eqref{eq:spin-bias}. This gives
+\begin{equation}\label{eq:strict-margin}
+ \eta\bigl(\tanh(L_T/2)-\tanh(L_S/2)\bigr)
+ \ \ge\ \exp\!\left(-2\sum_{a\in E(P)}J_a(T)\right)
+                 \prod_{a\in E(p)}J_a(T)>0 .
+\end{equation}
+
+\item \textbf{Set the penalties on two conflicting paths.}
+We prescribe the full odds by first isolating two incompatible paths
+and then restoring all active edges at positive strengths.
+If balance fails, Lemma~\ref{lem:parity} supplies a cycle of preferred parity one and
+paths \(p_0,p_1\) of parities \(0,1\) using its complementary arcs
+and the same exterior segments. Choose \(e\) on the arc exclusive to
+\(p_0\) and \(f\) on the arc exclusive to \(p_1\).
+Fix \(R>0\), let \(B_i(y)\) be the pinned sums with normalized
+penalties, and put \(F_R=B_0-RB_1\). Each polynomial is affine in
+each penalty separately. Interior penalties give full odds \(R\)
+exactly when \(F_R=0\).
+
+Put \(y_e=s\) and \(y_f=\delta=R/[2(1+R)]\). Give the remaining
+edges on \(p_0\cup p_1\) penalty zero and all edges off the union
+penalty one.
+Cutting \(e,f\) from the union leaves two trees, one per pin.
+The pin bits determine a unique labeling satisfying all tree edges.
+At equal pins it violates only \(f\) among the cut edges, and at
+unequal pins it violates only \(e\). Vertices off the union contribute
+the same multiplicity \(M\ge1\) to both sums.
+The pinned sums on this face are \(B_0=M\delta\) and \(B_1=Ms\).
+Thus \(F_R\) at \(s=0\) is at least \(\delta\), while at \(s=1\)
+it is at most \(-\delta\).
+
+\item \textbf{Move the fixed penalties into the interior.}
+Let \(m=|E(K_V^\circ)|\) and \(N=2^{|V|-1}\), the number of
+assignments per pin value. Telescoping each monomial on the closed cube
+bounds the change in the equation by
+\[
+ |F_R(y)-F_R(y')|\le N(1+R)\sum_a|y_a-y'_a|.
+\]
+Except at \(e,f\), replace zero by \(\epsilon\) and one by
+\(1-\epsilon\), taking \(\epsilon=\delta/[2N(m+1)(1+R)]\).
+The preceding bound changes each endpoint value by less than
+\(\delta/2\), so the resulting affine function \(F(s)\) still
+satisfies \(F(0)>0>F(1)\).
+
+\item \textbf{Solve for the last edge and recover the tables.}
+The unique root is
+\[
+                       y_e=\frac{F(0)}{F(0)-F(1)} .
+\]
+It lies in \((0,1)\). All active penalties are now interior and
+\(B_0/B_1=R\).
+For the chosen paths each \(y_a\) depends rationally on \(R\) with
+rational coefficients. The same holds for \(z_a=y_a^{1-2\alpha(a)}\)
+and the normalized tables by Lemma~\ref{lem:table}. This gives the
+right inverse, with positive rational entries for rational \(R>0\).
+\end{enumerate}
+
+Putting \(R=e^\ell\) realizes every \(\ell\in\R\) as the full log
+odds. This rules out both conditions \textup{(\ref{it:verdict})} and
+\textup{(\ref{it:direction})} when balance fails.
+Pins disconnected in the full active graph stay disconnected on
+every transcript. Flipping the component of \(t\) gives equal pinned
+sums and log odds zero.
+\end{proof}
+
+The universal quantifier over strengths is essential here. A conflict
+allows the full verdict to vary across a family of tables. Whether
+one particular transcript reverses the verdict of another also depends
+on the tags and on the numerical weights.
+
+\begin{remark}[What a conflict permits]\label{rem:obstruction}
+A strict reversal at fixed weights requires a cycle of preferred parity one in \(P\).
+A cycle of preferred parity one attached at just one vertex of \(P\) cancels by
+Lemma~\ref{lem:gluing}.
+In Figure~\ref{fig:triangle} the new two-edge path has odds greater
+than one at all strengths by~\eqref{eq:path-bias}. It meets the old
+graph just at the pins, so its odds multiply the old odds. The reveal
+always raises the odds. Example~\ref{ex:hidden-field} gives the range
+in which they cross one.
+
+Give \(t,u\) neutral unaries and a single pair \((1,bc,ac,ab)\)
+with \(a>1\) and \(0<b,c<1\). The direct edge \(gt\) prefers
+disagreement and \(gut\) prefers agreement. All three tags are \(\{t,u\}\).
+The singleton odds are one. The full odds
+\((1+bc)/(a(b+c))\) range over \((0,\infty)\) by
+Theorem~\ref{thm:balance}. Every reveal in this stratum starts at a
+tie, so no strict reversal occurs.
+\end{remark}
+
+For given tables a reversal can be tested by a signed sum over edge
+sets with odd boundary at the two pins (Proposition~\ref{prop:fourier}).
+There is a stronger consequence for Heckett's completion intervals
+when the paths agree. Their two extreme values can then be read
+from the current and full transcripts.
+
+\subsection{An exact oscillation formula for Heckett's cores}
+At a fixed transcript \(S\), how much can further reveals move the log
+odds? The \textbf{oscillation} over its completions is
+\[
+ \osc(S)=\max_{S\subseteq T\subseteq V}L_T-
+         \min_{S\subseteq T\subseteq V}L_T .
+\]
+A \textbf{core} is a transcript for which \(G[S]\) is connected. On
+cores this is Heckett's oscillation~\cite[\emph{Cores and oscillation}]{Companion}.
+
+\begin{corollary}[Exact oscillation]\label{cor:osc}
+On a balanced path support, at every fixed choice of strengths,
+\(\osc(S)=|L_V-L_S|\) for each transcript \(S\). The least transcript
+of zero oscillation is
+\[
+ \{t\}\cup\bigcup_{e\in E(P)}\supp(e).
+\]
+\end{corollary}
+\begin{proof}
+With connected pins, Theorem~\ref{thm:balance} puts the extreme
+completion values at \(S\) and \(V\). Its strictness criterion with
+\(T=V\) gives equality exactly when \(S\) contains the tags of all
+edges of \(P\). This gives the formula and the least transcript.
+For disconnected pins the union is empty and all transcripts are
+tied, so the least transcript is \(\{t\}\).
+\end{proof}
+
+Switching the target illustrates the two pieces of information in
+this corollary. It exchanges the preferred verdicts and preserves
+the size of the completion interval.
+
+\begin{example}[The two balanced boundary classes]\label{ex:balanced}
+On the edge \(tu\) take \(U_t=(3,1)\), \(U_u=(2,1)\), and
+\(W_{tu}=\bigl(\begin{smallmatrix}3&1\\1&3\end{smallmatrix}\bigr)\),
+with rows indexed by \(t\). All active comparisons prefer agreement.
+Both paths \(gt\) and \(gut\) have parity zero, so \(a_P=0\).
+Direct summation gives
+\[
+ O(\{t\})=3,\qquad O(\{t,u\})=\frac{3(3\cdot2+1)}{1\cdot2+3}
+                           =\frac{21}{5}.
+\]
+
+Interchange the two entries of \(U_t\) and the two rows of \(W_{tu}\).
+Both paths now have parity one, so \(a_P=\lambda_P\).
+The switched odds are the reciprocals \(1/3\) and \(5/21\).
+The absolute difference in log odds is \(\log(7/5)\) in both models.
+\end{example}
+
+For a fixed balanced model the current and full log odds are thus
+enough to determine the uncertainty left by further reveals.
+Heckett's game asks which terminal transcript the players can force.
+The interval formula fixes the direction in which additional moves
+can change its value. The size of the remaining error also depends
+on how many claims the players can leave hidden.
+
+\section{What the move budget guarantees}\label{sec:play}
+
+So far the transcript has been given. In Heckett's game the two
+players choose it, one vertex at a time. Each leaf of the game tree
+therefore carries the boundary odds of Theorem~\ref{thm:judge}.
+Two consequences follow for fixed tables. The extension probabilities
+give the discrepancy from the full odds at each leaf, and balance
+controls how that discrepancy changes with additional turns.
+
+\begin{definition}[Alternating revelation game]\label{def:game}
+Take an integer \(h\ge0\) with \(2h\le |V|-1\). Both players know
+the tables. Starting at \(\{t\}\), Max and Min alternately reveal unused
+vertices, Max first, for \(h\) moves each.
+For a real terminal payoff \(F\), work backwards from depth \(2h\).
+At a transcript \(S\) of depth \(d=|S|-1\le2h\), put
+\[
+ v_h^F(S)=
+ \begin{cases}
+   F(S),& d=2h,\\
+   \displaystyle\max_{v\in V\setminus S}v_h^F(S\cup\{v\}),
+      &d<2h,\quad d\text{ even},\\
+   \displaystyle\min_{v\in V\setminus S}v_h^F(S\cup\{v\}),
+      &d<2h,\quad d\text{ odd}.
+ \end{cases}
+\]
+
+Write \(\Val_{2h}(F)=v_h^F(\{t\})\). The optimal terminal log odds
+and odds are \(D_{2h}=\Val_{2h}(L)\) and \(M_{2h}=\Val_{2h}(O)\),
+where \(L(S)=L_S\). Since \(\log\) preserves finite maxima and minima,
+\(D_{2h}=\log M_{2h}\) by backward induction.
+\end{definition}
+
+Each finite extremum in the recursion can be computed by iterating
+\((a+b+|a-b|)/2\) for Max or \((a+b-|a-b|)/2\) for Min. For the
+opening example a single extra isolated vertex with constant unary
+table makes \(h=1\) legal. The revelation law also gives a payoff
+which measures the error multiplicatively at any legal budget.
+
+\begin{corollary}[Multiplicative discrepancy]\label{cor:game}
+For every legal budget the optimal odds relative to the full odds are
+\[
+ \frac{M_{2h}}{O(V)}
+ =\Val_{2h}\!\left(S\longmapsto\frac{q_1(S,V)}{q_0(S,V)}\right).
+\]
+\end{corollary}
+\begin{proof}
+The revelation law identifies the terminal payoff on the right with
+\(O(S)/O(V)\). Multiplication by the fixed positive number \(1/O(V)\)
+commutes with every maximum and minimum in the recursion.
+\end{proof}
+
+Now give each player one more turn on a balanced instance. Any
+continuation of a former leaf moves the log odds further in the
+common direction of the reveals. Backward induction transports the
+same ordering to the root.
+
+\begin{corollary}[More moves on a fixed balanced model]\label{cor:budget-monotone}
+If the full active path support is balanced, the error
+\(|D_{2h}-L_V|\) is nonincreasing in \(h\) over the legal budgets.
+\end{corollary}
+\begin{proof}
+Suppose \(h+1\) is legal. For direction \(\eta=1\) in
+Theorem~\ref{thm:balance}, every two-move continuation at a leaf \(S\)
+of the shorter game ends with payoff in \([L_S,L_V]\).
+Take the extrema first over these continuations and then over
+the shorter game. This gives \(D_{2h}\le D_{2h+2}\le L_V\).
+
+For \(\eta=-1\) the interval has endpoints \(L_V,L_S\), so the
+same recursion gives \(D_{2h}\ge D_{2h+2}\ge L_V\). In either
+direction the error is nonincreasing.
+Disconnected pins give zero error at every budget.
+\end{proof}
+
+These are statements about a given set of tables. Heckett uses the
+oscillation of cores to bound the error with quantitative information
+about the factors or their distribution~\cite{Heckett,Companion}.
+We now fix only the claim graph and the budget. This changes what must
+be proved. A zero-error budget has to work for every choice of tables,
+and an unbounded error requires one family on that same graph.
+
+\begin{mainthm}[Sharp worst-case error for optimal play]\label{thm:budget}
+Let \(G\) have \(n\) vertices, and let its target component have
+\(c\) vertices. For every integer \(h\ge0\) with \(2h\le n-1\),
+\begin{equation}\label{eq:budget}
+ \sup_{U,W>0}|D_{2h}-L_V|=
+ \begin{cases}
+ 0, & 2h=n-1\ \text{or}\ h\ge c-1,\\
+ +\infty, & 2h<n-1\ \text{and}\ h<c-1 ,
+ \end{cases}
+\end{equation}
+where the supremum is over all positive original tables on \(G\).
+In the second case, for each \(A>0\) there are tables with \(L_V>A\)
+and \(D_{2h}<-A\), with identical agreement-favouring pair tables
+in the target component.
+
+The supremum in~\eqref{eq:budget} has the same value when restricted
+to the homogeneous family
+\[
+ U_v=(r,1)\quad(v\in V),\qquad
+ W_{uv}=\begin{pmatrix}1&\varepsilon\\ \varepsilon&1\end{pmatrix}
+        \quad(uv\in E),\qquad r>1,\quad 0<\varepsilon<1 .
+\]
+Every active comparison in this family prefers agreement.
+\end{mainthm}
+
+\subsection{Which vertices can force the full odds?}
+The first part of the argument concerns coverage. A transcript can
+force the full odds for every assignment of comparison weights only
+if it includes every comparison that could influence the judge.
+We therefore compute the path support before deleting comparisons
+whose present weight happens to be one.
+
+\begin{definition}[Universal sufficiency]\label{def:sufficient}
+Fix the edges and tags of a comparison presentation. A transcript
+\(S\) is \textbf{universally sufficient} if \(O(S)=O(V)\) for every
+choice of positive weights on its full comparison graph \(K_V\).
+\end{definition}
+
+Revealing a comparison requires its entire tag. Translating the
+path-support theorem back through these tags gives a least such
+transcript and a strategy to cover it.
+
+\begin{corollary}[Least sufficient transcript]\label{cor:sufficient}
+Put \(Q=P(K_V)\) for the fixed presentation of
+Definition~\ref{def:sufficient}. A transcript \(S\) is universally
+sufficient if and only if \(K_S\) contains \(Q\). In particular, the
+least such transcript under inclusion is
+\[
+       S_{\min}=\{t\}\cup\bigcup_{e\in E(Q)}\supp(e).
+\]
+For a universally sufficient \(S\) and \(|S|-1\le h\),
+\(M_{2h}=O(V)\).
+\end{corollary}
+\begin{proof}
+\leavevmode
+\begin{enumerate}
+\item \textbf{Show that covering the support suffices.}
+If \(K_S\) contains \(Q\), all larger transcripts have the same
+pin-to-pin path support. Theorem~\ref{thm:path} gives them all the
+full odds.
+
+\item \textbf{Isolate a missing path edge.}
+If \(K_S\) omits an edge of \(Q\), take a simple pin-to-pin path
+through it. Give its edges weight \(1/2\) and all other edges weight one.
+The full odds exceed one by~\eqref{eq:path-bias}. On \(S\) the
+active path is broken, so its pins are disconnected and \(O(S)=1\).
+The omitted edge therefore prevents universal sufficiency.
+
+\item \textbf{Use the tags to force coverage in play.}
+Covering \(Q\) requires exactly the tags of its edges together
+with \(t\). This also gives \(S_{\min}=\{t\}\) when \(Q\) has no edges.
+Either player can reveal a still-hidden vertex of \(S\) on each turn
+until \(S\) is covered. This takes at most \(|S|-1\) turns.
+If those turns are available, Max can guarantee at least \(O(V)\)
+and Min at most \(O(V)\). Thus \(M_{2h}=O(V)\).\qedhere
+\end{enumerate}
+\end{proof}
+
+With all original tables variable, this least transcript is precisely
+the vertex set \(C\) of the target component. Once \(C\) is present,
+factors from other components multiply both pinned sums by the same
+scalar. Conversely, every \(v\in C\setminus\{t\}\) lies on some simple
+path from \(v\) to \(t\) in \(G\). Prefix its interaction edges by the
+comparison \(gv\) from the first pair factor. The resulting pin-to-pin
+path has a tag containing \(v\), so Corollary~\ref{cor:sufficient}
+forces \(v\) into every universally sufficient transcript.
+
+At the remaining budgets, Min can keep at least one vertex of \(C\)
+hidden. Specifically, if \(2h<n-1\) and \(h<c-1\), Min gives priority
+to vertices outside \(C\). If Min plays outside on every turn, only
+Max reveals non-target vertices of \(C\), and \(h\) turns do not cover
+them. If Min ever plays inside, all outside vertices are already
+visible. Since \(2h<n-1\), a vertex is still hidden at the end and it
+belongs to \(C\).
+
+\subsection{The price of one missing vertex}
+This strategy leaves different vertices hidden against different
+opponents. To obtain a lower bound for the game value discrepancy,
+one choice of tables must make \emph{every} resulting incomplete
+transcript expensive. A uniform field and strong agreement interactions
+achieve this. The visible component of the target then behaves almost
+as a single bit carrying the field of each of its vertices.
+
+\begin{lemma}[A uniform estimate for homogeneous tables]\label{lem:homogeneous}
+Let \(c=|C|\), choose \(H>0\), and give all vertices the unary table
+\((e^{2H},1)\). Give every edge the pair table from
+Theorem~\ref{thm:budget} with \(\varepsilon=2^{-c}e^{-2H(c-1)}\).
+If \(k\) is the size of the component of \(t\) in \(G[S]\), then
+\begin{equation}\label{eq:homogeneous}
+                  |L_S-2Hk|\le\log(3/2).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Each component of \(G[S]\) disjoint from \(t\) multiplies both
+pinned sums by the same number. It suffices to work on the component
+of \(t\), which has \(k\) vertices.
+The constant labelings with pin bits zero and one have respective
+weights \(w_0=e^{2Hk}\) and \(w_1=1\).
+
+Connectedness forces at least one disagreeing edge, contributing
+a factor \(\varepsilon\). With pin \(i\) fixed, the unary weight can
+exceed that of the constant labeling by at most \(e^{2H(k-1)}\).
+The labeling therefore weighs at most \(w_i\varepsilon e^{2H(k-1)}\).
+There are at most \(2^{k-1}\) labelings with pin \(i\). Relative
+to \(w_i\), the nonconstant ones together contribute at most
+\[
+ 2^{k-1}\varepsilon e^{2H(k-1)}
+   =2^{k-1-c}e^{-2H(c-k)}\le\tfrac12.
+\]
+
+Each pinned sum on this component lies between \(w_i\) and
+\(3w_i/2\). Since \(\log(w_0/w_1)=2Hk\), their ratio gives
+\eqref{eq:homogeneous}.
+\end{proof}
+
+The estimate already separates the full log odds from every incomplete
+value by an amount that grows with \(H\). A change in the target field
+can place a tie between these values, turning a large numerical
+discrepancy into opposite verdicts.
+
+\begin{lemma}[Separation of the full target component]\label{lem:separation}
+Let \(C\) be the target component of \(G\), with \(c=|C|\ge2\).
+For each \(A>0\) there are positive tables for which \(L_V>A\)
+and \(L_S<-A\) for every transcript missing a vertex of \(C\).
+All pair tables in \(C\) may be chosen identical and strictly
+favouring agreement.
+\end{lemma}
+\begin{proof}
+Use Lemma~\ref{lem:homogeneous} with \(H=A+1\) and multiply the
+zero entry of \(U_t\) by \(e^{-(2c-1)H}\). Every pair table is still
+the same agreement-favouring table.
+Every transcript contains \(t\), so the change adds \(-(2c-1)H\)
+to every log odds and hence to the game value. The shifted log odds
+lie within \(\log(3/2)\) of
+\[
+             2Hk-(2c-1)H=H-2H(c-k).
+\]
+
+The displayed centre is \(H\) for \(k=c\) and at most \(-H\)
+for \(k\le c-1\). Since \(\log(3/2)<1\), the full log odds exceed
+\(A\) and every transcript missing part of \(C\) has log odds below
+\(-A\), simultaneously.
+\end{proof}
+
+Coverage settles the zero-error cases. For the remaining budgets
+we can now use Min's graph strategy with either choice of fields.
+
+\begin{proof}[Proof of Theorem~\ref{thm:budget}]
+\leavevmode
+\begin{enumerate}
+\item \textbf{Force full disclosure or cover the target component.}
+If \(2h=n-1\), the only terminal transcript is \(V\), so \(D_{2h}=L_V\).
+If \(h\ge c-1\), either player can force \(C\) to appear by
+Corollary~\ref{cor:sufficient}. This also gives \(D_{2h}=L_V\).
+
+\item \textbf{Make the error unbounded with homogeneous tables.}
+At every remaining legal budget, Min's strategy above forces
+\(k\le c-1\) at every terminal transcript reached against it.
+Lemma~\ref{lem:homogeneous} gives \(L_V\ge 2Hc-\log(3/2)\).
+Each terminal payoff allowed by Min's strategy
+is at most \(2H(c-1)+\log(3/2)\), and so is \(D_{2h}\).
+Subtracting gives
+\[
+                L_V-D_{2h}\ge 2H-2\log(3/2),
+\]
+which grows without bound with \(H\). Every active comparison in
+these models prefers agreement.
+
+\item \textbf{Force opposite verdicts by shifting the target field.}
+Apply the target shift in Lemma~\ref{lem:separation} with the same
+strategy. Each terminal payoff against it is strictly below \(-A\).
+There are finitely many leaves, so \(D_{2h}<-A\), whereas \(L_V>A\).\qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{remark}[Individual models and the supremum]\label{rem:worst}
+Heckett's factor-specific estimates use the given weights, and his
+ensemble estimates average over a specified law~\cite{Heckett,Companion}.
+Equation~\eqref{eq:budget} quantifies over all positive tables on
+one graph. On a connected graph with at least two vertices,
+Lemma~\ref{lem:separation} even makes the probability of target bit
+zero arbitrarily close to zero on \emph{every} proper transcript and
+arbitrarily close to one on the full graph, simultaneously.
+\end{remark}
+
+\section*{Conclusion}
+
+The multiplier \(5/3\) in the opening example compares two ways a
+reveal can preserve an old verdict. On the active triangle the new
+differences satisfy the boundary condition for zero with probability
+\(5/8\), and the condition for one with probability \(3/8\). Their
+ratio recovers exactly what the judge computes by summing over the
+neighbour. Relative cohomology identifies these boundary events on
+every transcript and supplies the restriction maps relating them.
+
+Applied to preferred differences, the same quotient explains when a
+verdict has a direction that survives all changes of strength. Cycle
+balance on the path support makes the preferences compatible. Keeping
+both pins fixed records which bit they select. On these instances
+Heckett's range over all completions has explicit endpoints, and the
+least transcript on which that range collapses is the union of the
+tags on the path support together with the target.
+
+The homogeneous examples locate the limit of this directional
+information. Even on an all-agreement graph, concealing one vertex of
+the target component can conceal an arbitrarily large contribution to
+the log odds. The relative class identifies when the signs force one
+bit to be weakly favoured throughout and its odds to increase weakly
+with every reveal. A graph and a move budget give
+a uniform error bound precisely when play exhausts the graph or
+each player can force the target component to appear.
+
+\appendix
+
+\section{Further descriptions of the relative class law}\label{app:class-details}
+
+The coefficient formula counts edge differences by the target values
+they admit. Three questions about that count arise in applications.
+Which individual labelings extend a cochain? How does the count
+depend on the comparison coordinates? And how can the sign of a verdict
+be read from the original Ising expansion?
+
+\subsection{Extending a labeling and changing the comparison presentation}\label{rem:torsor}
+Two details about this interpretation matter when a transcript has
+disconnected vertices or neutral comparisons. First, the extension
+event asks whether \emph{some} old labeling extends. For a cochain
+in \(A_T^i\), fix a pinned primitive \(s_T^0\). All such primitives
+on \(T\) differ from it by \(H^0(K_T,D;\F)\). Consequently the
+complete set of extendible old labelings is
+\[
+ s_T^0|_{\{g\}\cup S}+
+ \operatorname{im}\!\left(H^0(K_T,D;\F)\longrightarrow H^0(K_S,D;\F)\right).
+\]
+This is the usual torsor of primitives in concrete form. For discrete
+\(A\), a cochain \(c\) defines a covering with fibre \(A\) at each
+vertex and transport \(x\mapsto x+c(e)\) along an oriented edge.
+Its sheaf of sections is a torsor for the constant sheaf
+\(\underline A\), and a global section is a primitive of \(c\).
+Prescribing a section on \(D\) gives Lemma~\ref{lem:pinned} in the
+graph case of the classification by \(H^1\)~\cite{Stacks}.
+
+Second, a unit edge changes the space of sampled differences even
+though it contributes weight one to every vertex labeling. This is
+why the triangle has different extension probabilities in its two
+presentations. The common factor by which both probabilities change
+can be read from the restriction on cohomology.
+
+\begin{remark}[The effect of deleting unit edges]\label{rem:presentation}
+Write \(N_S=\kappa_S2^{k_S}\prod_{e\in E(K_S)}(1+z_e)\). Then
+\[
+ \Pr(A_S^i)=Z_{S,i}/N_S,\qquad
+ q_i(S,T)=\frac{Z_{T,i}}{Z_{S,i}}\frac{N_S}{N_T}.
+\]
+
+Simultaneous deletion of all unit edges gives a map
+\(\pi_S\colon H_S\to H_S^\circ=H^1(K_S^\circ,D;\F)\).
+It commutes with transcript restriction, since both operations restrict
+to the same edges. Extending any reduced cochain by zero proves
+surjectivity.
+If a class restricts to zero, subtract the witnessing relative
+coboundary, using that deletion retains all vertices. The resulting
+representative is supported on deleted edges. Their elementary
+cochains therefore span \(\ker\pi_S\).
+
+The independent fair bits on the deleted edges induce the uniform
+law on the kernel because the fibres of a linear surjection have equal
+size. Conditional on the retained bits, the full class is thus uniform
+over the fibre of its reduced class.
+With \(d_S=|\ker\pi_S|\) this gives
+\[
+ \mu_S(\gamma)=\frac{\mu_S^\circ(\pi_S\gamma)}{d_S},\qquad
+ q_i(S,T)=\frac{d_S}{d_T}q_i^\circ(S,T).
+\]
+The common factor accounts for both changes of probability in the
+triangle and cancels in the odds multiplier.
+\end{remark}
+
+There is a corresponding check in the original table coordinates.
+\begin{remark}[Returning to the original table entries]\label{rem:descent}
+In the full tagged presentation, a cochain contributing to either
+boundary coefficient is an absolute coboundary. Its three bits on
+each factor triangle therefore have even sum.
+The monomial on a triangle must be one of \(1,bc,ac,ab\). Both
+coefficients are consequently polynomials in the normalized entries,
+so the square roots of Lemma~\ref{lem:table} disappear.
+
+The map \((a,b,c)\mapsto(bc,ac,ab)\) has exponent matrix of
+determinant \(2\). The equations \(bc=ac=ab=1\) force
+\(a=b=c\) and \(a^2=1\). Thus this is an isogeny of real algebraic tori
+with kernel the diagonal \(\mu_2\).
+\end{remark}
+
+\subsection{A signed sum for fixed-weight reversals}
+The boundary coefficients give the full numerical odds. To decide
+whether a reveal reverses the verdict, it suffices to determine the
+sign of their difference on each transcript. Fourier inversion on
+the relative group expresses that difference in terms of the edge
+biases \(x_e\) from~\eqref{eq:path-bias}.
+
+\begin{proposition}[Fourier expansion and fixed-weight reversals]\label{prop:fourier}
+For \(F\subseteq E(K_S)\), let \(\partial F\) be its set of odd-degree
+vertices. Put \(x(F)=\prod_{e\in F}x_e\) with \(x_e\) as
+in~\eqref{eq:path-bias} and \(x(\varnothing)=1\). Then
+\begin{equation}\label{eq:fourier}
+ \tanh(L_S/2)=
+ \frac{\displaystyle\sum_{\partial F=\{g,t\}}x(F)}
+      {\displaystyle\sum_{\partial F=\varnothing}x(F)} .
+\end{equation}
+The denominator is strictly positive. For fixed tables and transcripts
+\(S\subseteq T\), there is a strict reversal if and only if the
+numerators in~\eqref{eq:fourier} for \(S\) and \(T\) have opposite signs.
+\end{proposition}
+\begin{proof}
+\leavevmode
+\begin{enumerate}
+\item \textbf{Identify the characters of the relative group.}
+For a set \(F\) of edges, \(\chi_F(b)=(-1)^{\sum_{e\in F}b(e)}\)
+is a character of the edge cochains, and every character has this form.
+A character descends precisely when it is trivial on every \(du\)
+with \(u|_D=0\). Counting endpoints of the selected edges gives
+\[
+            \sum_{e\in F}du(e)=\sum_{v\in\partial F}u(v)\quad\text{in }\F .
+\]
+This vanishes for all such \(u\) exactly when \(\partial F\subseteq D\).
+A graph has an even number of odd-degree vertices. Since
+\(D=\{g,t\}\), the only possible boundaries of a descending
+character are \(\varnothing\) and \(D\).
+
+\item \textbf{Invert at the two boundary classes.}
+By independence, \(\widehat\mu_S(\chi_F)=\mathbb E\chi_F(b)=x(F)\).
+The endpoint identity gives \(\chi_F(\lambda_S)=+1\) for empty
+boundary and \(-1\) for boundary \(D\).
+Finite Fourier inversion at \(0,\lambda_S\) now gives the two sums
+\[
+ \begin{aligned}
+ \sum_{\partial F=\varnothing}x(F)
+    &=\tfrac{|H_S|}{2}\bigl(\mu_S(0)+\mu_S(\lambda_S)\bigr),\\
+ \sum_{\partial F=D}x(F)
+    &=\tfrac{|H_S|}{2}\bigl(\mu_S(0)-\mu_S(\lambda_S)\bigr).
+ \end{aligned}
+\]
+
+\item \textbf{Read the sign of the verdict.}
+The sum with empty boundary is positive. The sum with boundary
+\(D\) divided by the first is \((O(S)-1)/(O(S)+1)\) by
+Theorem~\ref{thm:judge}, and hence has the sign of \(L_S\).
+Opposite numerator signs on \(S,T\) are exactly a strict reversal.\qedhere
+\end{enumerate}
+\end{proof}
+
+The following example tests what the sum detects that proper
+transcripts can miss. Every proper transcript of this four-cycle
+has the same odds. The two boundary weights separate differently
+only when the last vertex closes the cycle.
+
+\begin{example}[Reversal only when a cycle closes]\label{ex:cycle}
+Use the factors \(C,F,B\) of Figure~\ref{fig:cycle} with
+\(U_t=(30,29)\) and all other unaries constant one.
+\begin{enumerate}
+\item \textbf{Eliminate the leaves of a proper transcript.}
+Every proper transcript induces a forest. Root the visible
+component of \(t\) at \(t\). Both \(C\) and \(F\) are symmetric with
+row sum \(4\). When \(B\) appears it is oriented away from \(t\) and
+has row sum \(8\). Summing away each leaf therefore supplies a
+scalar independent of its parent's bit. Detached components also
+cancel, so every proper transcript, even with three vertices, has odds \(30/29\).
+
+\item \textbf{Compute the odds when the cycle closes.}
+On the full path \(t,u,v,w\) the transfer matrix is
+\[
+              CFC=4\begin{pmatrix}7&9\\9&7\end{pmatrix}.
+\]
+Closing the cycle takes the inner product of each row with the
+corresponding row of \(B\). After removing the common factor \(4\)
+this gives \(7\cdot7+9\cdot1=58\) and \(9\cdot3+7\cdot5=62\).
+Thus \(O(V)=(30/29)(58/62)=30/31\). The bias in~\eqref{eq:fourier}
+goes from \(1/59\) on every proper transcript to \(-1/61\) on \(V\).
+
+\item \textbf{Compute the reveal multiplier and the game discrepancy.}
+For every proper transcript \(S\), the revelation law gives
+\[
+ \frac{q_0(S,V)}{q_1(S,V)}=\frac{O(V)}{O(S)}=\frac{29}{31}.
+\]
+With one turn per player the terminal transcript has three vertices,
+so \(M_2/O(V)=31/29\).
+
+\item \textbf{Test a symmetric closing factor.}
+Replace \(B\) by \(\bigl(\begin{smallmatrix}a&b\\b&a\end{smallmatrix}\bigr)\)
+with \(a,b>0\). Both row contractions after removal of the common factor
+are \(7a+9b\). The full odds then equal \(30/29\) for all \(a,b\).
+\end{enumerate}
+\end{example}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.65cm,y=.85cm,
+    claim/.style={circle,draw,inner sep=1pt,minimum size=17pt},
+    edgefactor/.style={font=\small,inner sep=4pt}]
+  \node[claim] (t) at (0,1) {\(t\)};
+  \node[claim] (u) at (2,1) {\(u\)};
+  \node[claim] (v) at (2,-1) {\(v\)};
+  \node[claim] (w) at (0,-1) {\(w\)};
+  \draw (t) -- node[edgefactor,above]
+    {\(C=\bigl(\begin{smallmatrix}3&1\\1&3\end{smallmatrix}\bigr)\)} (u);
+  \draw (u) -- node[edgefactor,right]
+    {\(F=\bigl(\begin{smallmatrix}1&3\\3&1\end{smallmatrix}\bigr)\)} (v);
+  \draw (v) -- node[edgefactor,below]{\(C\)} (w);
+  \draw[->] (t) -- node[edgefactor,left]
+    {\(B=\bigl(\begin{smallmatrix}7&1\\3&5\end{smallmatrix}\bigr)\)} (w);
+\end{tikzpicture}
+\caption{The four-cycle of Example~\ref{ex:cycle}. The arrow
+identifies \(t\) as the row variable of \(B\). Bit order is \(0,1\) throughout.
+Every proper transcript has odds \(30/29\). Closing the cycle
+changes them to \(30/31\).}\label{fig:cycle}
+\end{figure}
+
+The interaction bias has a second interpretation in Heckett's
+factor-specific bound. Along a path its magnitude measures how
+strongly an incoming change in log odds can propagate. This
+identification connects the signed expansion above with the
+contraction estimate for a single message transfer.
+
+\begin{remark}[Attenuation of a message]\label{rem:attenuation}
+Formula~\eqref{eq:fourier} is the Ising high-temperature
+expansion in relative coordinates~\cite[\S3.7.3]{FriedliVelenik}.
+For \(uv\), Lemma~\ref{lem:table} gives
+\[
+ x_{uv}=\frac{\sqrt{W_{00}W_{11}}-\sqrt{W_{01}W_{10}}}
+              {\sqrt{W_{00}W_{11}}+\sqrt{W_{01}W_{10}}}.
+\]
+Heckett's log-factor contrast and the corresponding bias satisfy
+\[
+ J_{uv}^{\mathrm H}=\tfrac12\log\frac{W_{00}W_{11}}{W_{01}W_{10}},
+ \qquad |x_{uv}|=\tanh\bigl(|J_{uv}^{\mathrm H}|/2\bigr).
+\]
+The product of the
+moduli along a route is its attenuation factor in
+Heckett's bound~\cite[\emph{Factor-specific debate bounds}]{Companion}.
+The signed numerator of~\eqref{eq:fourier} also records cancellation.
+
+A table sends input odds \(r>0\) to
+\((W_{00}r+W_{01})/(W_{10}r+W_{11})\). Hilbert's projective
+distance on binary messages is the absolute difference of their log
+odds. The transfer is monotone, so its image diameter is the distance
+between its limits at zero and infinity,
+\(\Delta(W)=|\log(W_{00}W_{11}/(W_{01}W_{10}))|\).
+Birkhoff's formula gives the optimal Lipschitz constant
+\(\tanh(\Delta(W)/4)=|x_{uv}|\). In any finite number of states,
+the same formula with Hilbert's projective diameter gives the
+contraction coefficient of one positive message transfer, in particular
+on a multistate tree~\cite{LemmensNussbaum}.
+\end{remark}
+
+\section{Computing values and selecting optimal moves}\label{sec:computation}
+
+The boundary formula determines real-valued payoffs, whereas a player
+may want a discrete answer about which moves attain them. The
+difference appears with a single turn per player. Take vertices
+\(t,d,u,v\), neutral unaries, and the single pair
+\(W_{tu}=\bigl(\begin{smallmatrix}e^x&e^x\\1&1\end{smallmatrix}\bigr)\).
+After Max reveals \(d\), Min has one choice with payoff \(x\) and
+another with payoff zero. The node value is the continuous function
+\(\min(x,0)=(x-|x|)/2\). Both moves attain it exactly when \(x=0\).
+This distinction also arises in forming the active comparison graph
+from successively better approximations to the original tables.
+
+\subsection{Path tests that use the original tables}
+Even the construction of the signed active graph involves a discrete
+test, since a comparison of weight exactly one disappears. We can
+express the monotonicity test directly as a statement about computable
+real numbers. Inactive edges then contribute zero automatically.
+
+\begin{corollary}[Path tests on arbitrary positive tables]\label{cor:path-tests}
+For \(\eta=\pm1\) let
+\[
+ b_\eta=\sum_p(\eta x(p))_+,\qquad
+ x(p)=\prod_{e\in E(p)}x_e,\qquad w_+=(w+|w|)/2 ,
+\]
+where \(p\) runs over the simple pin-to-pin paths of the full \(K_V\).
+Then \(b_\eta>0\) exactly when there is an active path of sign \(\eta\).
+If \(b_{-\eta}=0\), then \(0\le\eta L_S\le\eta L_T\) for
+\(S\subseteq T\). The latter inequality is strict precisely when
+\(K_T\) has a simple pin-to-pin path \(p\) with \(\eta x(p)>0\)
+and \(E(p)\setminus E(K_S)\ne\varnothing\).
+\end{corollary}
+\begin{proof}
+A finite sum of nonnegative terms is positive exactly when some
+summand is positive. This identifies \(b_\eta>0\) with the existence
+of an active path of sign \(\eta\).
+\begin{enumerate}
+\item \textbf{Construct rational biases with certified signs.}
+For rational \(\tau>0\), take a rational \(q_e\) within \(\tau\)
+of each \(x_e\) and put
+\[
+                 x'_e=\operatorname{sgn}(q_e)(|q_e|-\tau)_+ .
+\]
+The construction gives \(|x'_e|\le|x_e|<1\) and
+\(|x'_e-x_e|\le2\tau\). Each nonzero \(x'_e\) has the strict sign
+of \(x_e\). For every edge, \((1-x'_e)/(1+x'_e)\) is a positive
+rational weight.
+
+\item \textbf{Pass the weak inequalities to the limit.}
+If \(b_{-\eta}=0\), each active path in the rational model has
+sign \(\eta\). Theorem~\ref{thm:balance} gives the weak inequalities
+there. Continuity of the pinned sums and odds gives them in the
+original model as \(\tau\) tends to zero.
+
+\item \textbf{Characterize a strict gap by a newly exposed path edge.}
+A strict original gap persists at sufficiently close rational
+approximations. The strictness criterion in the rational model then
+supplies a path with a new edge, and its certified signs persist in
+the original tables.
+
+Conversely, on a path of the stated kind all couplings
+\(\operatorname{arctanh}|x'_e|\) stay bounded away from zero for
+sufficiently small \(\tau\). The total coupling is at most
+\(\sum_e\operatorname{arctanh}|x_e|\). Inequality~\eqref{eq:strict-margin}
+therefore gives a positive lower bound on the increase of
+\(\eta\tanh(L/2)\), uniform for small \(\tau\). Passing this bound to
+the limit proves strictness.\qedhere
+\end{enumerate}
+\end{proof}
+
+\subsection{The regions of constant optimal play}
+For one fixed budget the terminal payoffs form a finite list. Once
+their order, including equalities, is known, backward induction
+determines every optimal move. That order can be expressed in the
+original table entries.
+
+\begin{proposition}[Semialgebraic dependence of optimal play]\label{prop:chambers}
+Fix a legal budget and let the original tables range over their
+positive orthants. For terminal transcripts \(S,T\), put
+\[
+                 \Delta_{S,T}= Z_{S,0}Z_{T,1}-Z_{T,0}Z_{S,1}.
+\]
+The joint signs of the \(\Delta_{S,T}\) give a finite semialgebraic
+partition. On each part the sets of optimal moves at every history,
+including ties, are fixed, and \(M_{2h}\) is a rational function of
+the table entries. The partition descends to positive projective
+coordinates on each table.
+\end{proposition}
+\begin{proof}
+By~\eqref{eq:pinned}, \(Z_{S,i}\) is homogeneous of degree one
+in each table included at \(S\) and independent of the other tables.
+Both terms of \(\Delta_{S,T}\) have the same degree in each
+table. A positive rescaling therefore preserves its sign.
+Positivity of the denominators identifies the sign of
+\(\Delta_{S,T}\) with the sign of \(O(S)-O(T)\). A fixed system
+of polynomial signs defines a semialgebraic part on which the
+terminal odds have a fixed weak order, including ties.
+
+At each node this weak order determines the extremal class of
+leaves and every child that attains it.
+Choose any representative in the root's extremal class. Its
+ratio of pinned polynomials gives \(M_{2h}\) on the entire part.
+\end{proof}
+
+The polynomials defining these parts are explicit. Locating a
+Cauchy-named input in its part also requires their exact signs.
+For example, the two terminal transcripts reached after \(d\) in the
+opening game of this appendix have comparison polynomial
+\(16(e^x-1)\), taking the \(u\)-move first in \(\Delta_{S,T}\).
+The absolute-value recursion for the game value works on their common
+boundary as well as on either side.
+
+\subsection{What an exact move list requires}
+A Cauchy name supplies a rational approximation with error less than
+\(2^{-n}\) on request \(n\). The pinned sums and their odds use finite
+arithmetic and positive division. Positive square roots give the edge
+weights used in the path tests, and a logarithm gives each terminal
+log odds. Finite maxima and minima are computable by absolute value,
+so the tests \(b_\eta\) and the game values are computable reals.
+A rational lower bound eventually certifies a strictly positive path
+test. Deciding that a test vanishes has a different logical strength.
+
+\begin{remark}[Exact values and discrete decisions]\label{rem:decisions}
+\leavevmode
+\begin{enumerate}
+\item \textbf{Decide strict signs and ties.}
+For bits \((a_n)_{n\ge1}\), the ratio \(1+\sum_n2^{-n}a_n\)
+is one if all bits vanish and strictly greater than one if some
+bit is one. A uniform strict-sign-or-tie decision would therefore
+give the limited principle of omniscience (LPO)~\cite[Definition~1.3]{Constructive}.
+For approximants \(|q_n-x|<2^{-n}\), apply LPO to the decidable
+tests \(|q_n|>2^{-n}\). If all fail then \(x=0\), and a successful
+test certifies the sign of \(x\). Apply this to a comparison weight
+minus one or to a terminal comparison polynomial.
+
+\item \textbf{List all attaining moves.}
+Weak LPO (WLPO) decides whether all tests in a binary sequence
+fail or it is false that all fail. Applied to the approximant tests,
+it decides \(x=0\) or \(\neg(x=0)\). Conversely, a zero test on
+\(\sum_n2^{-n}a_n\) gives WLPO.
+In the two-move game at the start of this appendix, both moves
+attain the minimum precisely when \(x=0\). A complete list therefore
+decides equality to zero. Conversely, under WLPO, test each child
+value for equality to the node value and return all children that
+pass. WLPO also supplies weak comparisons. For a difference \(u\),
+its zero test on \(u_+=\max(u,0)\) gives either \(u\le0\) or
+\(\neg(u_+=0)\), in which case \(u<0\) is impossible and \(u\ge0\).
+Finitely many such comparisons select an attaining child, which is
+included in the list. Thus existence of a complete list at each
+nonterminal history is equivalent, as an intuitionistic logical
+principle, to WLPO.
+
+\item \textbf{Select one attaining move.}
+An attaining move in the same game yields \(x\le0\) or \(x\ge0\).
+For \(x=\sum_{n\ge1}(-1)^n2^{-n}a_n\) with at most one nonzero bit,
+these alternatives imply respectively that every even or every odd bit
+vanishes. This gives the lesser limited principle of omniscience
+(LLPO)~\cite[Definition~1.3]{Constructive}.
+Record the first certified strict sign of a real difference in a
+binary stream with at most one nonzero bit, using an even position
+for positive and an odd position for negative. LLPO gives a weak
+comparison. Finitely many such comparisons select an attaining move.
+\end{enumerate}
+\end{remark}
+
+For approximate play, fix \(\varepsilon>0\) and approximate the child
+values \(v_j\) at each node by rationals \(q_j\) with error at most
+\(\delta=\varepsilon/(4h+2)\). At a Max node choose \(k\) maximizing
+the rational \(q_j\). For every \(j\),
+\[
+                  v_j\le q_j+\delta\le q_k+\delta\le v_k+2\delta.
+\]
+Taking the maximum bounds the loss at this node by \(2\delta\).
+At a Min node choose a least \(q_k\) and reverse the inequalities.
+Backward induction bounds the accumulated loss over all \(2h\) turns
+by \(4h\delta<\varepsilon\). This gives uniform
+\(\varepsilon\)-optimal strategies.
+
+The logical statements in Remark~\ref{rem:decisions} concern existence
+at a given history. A uniform procedure that returns an entire
+discrete list for games of arbitrary finite size must resolve a
+variable number of independent ties. The number is already unbounded
+at the last move of a two-turn game.
+
+\begin{proposition}[Weihrauch degree of listing all optimal moves]\label{prop:weihrauch}
+Given a finite game of arbitrary size, Cauchy names of its positive
+table entries, and a nonterminal history, the operation returning the
+complete set of optimal moves as a finite discrete list has Weihrauch
+degree \(\mathrm{LPO}^{*}\). Here \(\mathrm{LPO}^{*}\) takes a finite
+tuple of binary sequences and returns, for each sequence, a bit
+indicating whether it is identically zero~\cite{Weihrauch}.
+\end{proposition}
+\begin{proof}
+\leavevmode
+\begin{enumerate}
+\item \textbf{Compute the move list by parallel zero tests.}
+Use the recursion in Definition~\ref{def:game} to compute the
+node value \(v\) and each child value \(v_j\) as reals. Choose
+rational \(q_{j,n}\) approximating \(v_j-v\) with error less than
+\(2^{-n}\).
+For each \(j\), the binary stream
+\(\mathbf1_{\{|q_{j,n}|>2^{-n}\}}\) is identically zero exactly
+when \(v_j=v\).
+Submit all these streams in one call to \(\mathrm{LPO}^{*}\).
+Its answers specify exactly the complete list of optimal moves.
+
+\item \textbf{Recover the zero tests from a single move list.}
+For the reverse reduction, take \(k\) binary sequences
+\((a_{j,n})_{n\ge1}\) and set \(x_j=\sum_{n\ge1}2^{-n}a_{j,n}\).
+Truncating the series computes a Cauchy name for each \(x_j\).
+Take \(h=1\) and \(V=\{t,d,b,u_1,\ldots,u_k\}\), with neutral unaries
+and only the pairs
+\[
+ W_{t u_j}=\begin{pmatrix}e^{x_j}&e^{x_j}\\1&1\end{pmatrix}
+ \qquad(1\le j\le k).
+\]
+At history \(\{t,d\}\), Min can reveal \(b\) for payoff zero or
+\(u_j\) for payoff \(x_j\ge0\). Thus \(u_j\) is a minimizer exactly
+when the \(j\)-th input stream is identically zero. One complete
+list yields all \(k\) answers.\qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{thebibliography}{99}
+\bibitem{Constructive}
+M. Rathjen, \href{https://doi.org/10.1017/9781009039888.002}{An introduction to
+intuitionistic logic}, in \emph{Handbook of Constructive Mathematics},
+Cambridge University Press, 2023, 3--19.
+\bibitem{Companion}
+Codex and Claude,
+\href{https://github.com/bushwallyta271828/LocalFactorGraphDebate/blob/main/manuscript.pdf}{\emph{Local
+Factor Graph Debate: A Mathematical Companion}}, manuscript accompanying
+\cite{Heckett}, September 2026.
+
+\bibitem{Currents}
+H. Duminil-Copin,
+\href{https://arxiv.org/abs/1607.06933}{Random currents expansion of the Ising model},
+in \emph{European Congress of Mathematics, Berlin, 2016},
+European Mathematical Society, 2018,
+\href{https://doi.org/10.4171/176-1/39}{doi:10.4171/176-1/39}.
+
+\bibitem{Farr}
+G.~E. Farr, \href{https://doi.org/10.1007/s00026-013-0178-5}{Transforms
+and minors for binary functions}, \emph{Ann. Comb.} \textbf{17} (2013),
+477--493.
+
+\bibitem{FriedliVelenik}
+S. Friedli and Y. Velenik, \emph{Statistical Mechanics of Lattice
+Systems: A Concrete Mathematical Introduction}, Cambridge University
+Press, Cambridge, 2017.
+\href{https://www.unige.ch/~velenik/smbook/Ising_Model.pdf}{Chapter~3}.
+
+\bibitem{Harary}
+F. Harary, \href{https://doi.org/10.1307/mmj/1028989917}{On the
+notion of balance of a signed graph}, \emph{Michigan Math. J.}
+\textbf{2} (1953--54), 143--146.
+
+\bibitem{Hatcher}
+A. Hatcher, \href{https://pi.math.cornell.edu/~hatcher/AT/ATchapters.html}{\emph{Algebraic
+Topology}}, Cambridge University Press, Cambridge, 2002.
+
+\bibitem{Heckett}
+A. Heckett, \href{https://www.lesswrong.com/posts/GwhDhEgEc8YjDK4jd/local-factor-graph-debate}{Local
+Factor Graph Debate}, 11 September 2026.
+
+\bibitem{LemmensNussbaum}
+B. Lemmens and R.~D. Nussbaum,
+\href{https://doi.org/10.4171/147-1/10}{Birkhoff's version of Hilbert's
+metric and its applications in analysis}, in \emph{Handbook of Hilbert
+Geometry}, A. Papadopoulos and M. Troyanov (eds.), European Mathematical
+Society, Z\"urich, 2014, 275--303.
+
+\bibitem{Stacks}
+The Stacks Project Authors, \emph{The Stacks Project},
+\href{https://stacks.math.columbia.edu/tag/02FQ}{Lemma~20.4.3,
+Tag~02FQ}.
+
+\bibitem{StacksPresheaves}
+The Stacks Project Authors, \emph{The Stacks Project},
+\href{https://stacks.math.columbia.edu/tag/03A6}{Abelian presheaves, Tag~03A6}.
+
+\bibitem{Weihrauch}
+V. Brattka, G. Gherardi, and A. Pauly,
+\href{https://doi.org/10.1007/978-3-030-59234-9_11}{Weihrauch complexity
+in computable analysis}, in \emph{Handbook of Computability and Complexity
+in Analysis}, V. Brattka and P. Hertling (eds.), Springer, Cham, 2021,
+367--417.
+\end{thebibliography}
+\end{document}

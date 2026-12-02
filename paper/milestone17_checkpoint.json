@@ -1,0 +1,63 @@
+{
+  "status": "complete",
+  "date": "2026-12-02",
+  "completed_scope": [
+    17
+  ],
+  "objective": "Focused milestone 17: effective odds values and approximate play; exact-decision oracle interfaces; the LPO-star degree of complete original-game move lists.",
+  "entry_point": "FactorGraphDebateInCohomology/EffectiveGame.lean",
+  "verified_results": [
+    "FactorGraphDebate.Effective.sign_oracle_iff_LPO",
+    "FactorGraphDebate.Effective.zero_oracle_iff_WLPO",
+    "FactorGraphDebate.Effective.weak_compare_oracle_iff_LLPO",
+    "FactorGraphDebate.Effective.attaining_list_oracle_iff_WLPO",
+    "FactorGraphDebate.Effective.attaining_move_oracle_iff_LLPO",
+    "FactorGraphDebate.Effective.finite_game_value_realizer",
+    "FactorGraphDebate.Effective.original_game_value_names",
+    "FactorGraphDebate.Effective.original_game_approximate_policies",
+    "FactorGraphDebate.RevelationGame.rational_epsilon_optimal",
+    "FactorGraphDebate.Effective.polynomialMoveLists_le_LPOStar",
+    "FactorGraphDebate.Effective.LPOStar_le_polynomialMoveLists",
+    "FactorGraphDebate.Effective.optimal_move_lists_weihrauch_LPOStar",
+    "FactorGraphDebate.Effective.expandedGame_optimal_moves",
+    "FactorGraphDebate.Effective.expandedGame_is_original",
+    "FactorGraphDebate.Effective.lowerGame_is_original",
+    "FactorGraphDebate.Effective.original_move_lists_weihrauch_LPOStar",
+    "FactorGraphDebate.Effective.encodedStar_parameter_optimal",
+    "FactorGraphDebate.FactorModel.optimalMoves_odds_eq_log",
+    "FactorGraphDebate.Effective.OriginalGameWitness.move_list_correct",
+    "FactorGraphDebate.Effective.uniform_approximate_move_realizer"
+  ],
+  "verification": {
+    "build": {
+      "command": "lake build FactorGraphDebateInCohomology FactorGraphDebateInCohomology.Audit",
+      "result": "passed",
+      "jobs": 7111,
+      "includes_root_library": true
+    },
+    "axiom_audit": {
+      "command": "lake build FactorGraphDebateInCohomology.Audit",
+      "result": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "audited_declarations": 115
+    },
+    "authored_lean_source_files_scanned": 216,
+    "proof_placeholders": false,
+    "additional_mathematical_axioms": false,
+    "effective_regression_cases": 5,
+    "manuscript_sha256_unchanged": "3583d8f4a720f192b83b8a918065331fecc1ad4c8193e0a3c2e82f39074633d9"
+  },
+  "representation": "Finite positive partition-polynomial codes and min/max child programs. OriginalGameWitness verifies positive table recipes, distinct complete move labels, legal remaining horizon and table-independent expansion; move_list_correct decodes every output as the complete optimal move set.",
+  "scope_notes": [
+    "Finite game data use a verified positive-polynomial and min/max-program representation. Both Weihrauch processors are uniform in arbitrary finite size.",
+    "OriginalGameWitness supplies distinct complete move labels, positive table recipes, a legal remaining horizon, and table-independent expansion correctness.",
+    "Value realizers and approximate policies use odds payoffs. Exact optimal-move sets agree with log odds.",
+    "LPO/WLPO/LLPO are explicit supplied-oracle interfaces in classical Lean; intuitionistic independence is not asserted.",
+    "General logarithm and square-root realizer libraries and a full Weihrauch-degree lattice are outside this focused fragment."
+  ],
+  "remaining_work": []
+}

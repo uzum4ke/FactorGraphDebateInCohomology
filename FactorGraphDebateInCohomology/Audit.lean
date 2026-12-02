@@ -3,7 +3,7 @@ module
 public import FactorGraphDebateInCohomology
 
 /-!
-# Axiom audit of the main algebraic and counting results
+# Axiom audit of the main mathematical and effective-game results
 -/
 
 #print axioms FactorGraphDebate.Graph.nonempty_primitive_iff

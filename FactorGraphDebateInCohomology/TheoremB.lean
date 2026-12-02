@@ -5,9 +5,8 @@ public import FactorGraphDebateInCohomology.ConflictSurjectivity
 
 /-! # The balance / parity / uniform verdict / uniform revelation equivalence
 
-The graph parameter is the active pin-path support. Thus `AllEdgesOnPaths`
-is the structural support hypothesis, rather than an assumption of balance.
-The converse is proved using the actual surjectivity of the odds map.
+The graph parameter is the active pin-path support. `AllEdgesOnPaths` expresses
+this support condition. The converse follows from surjectivity of the odds map.
 -/
 
 @[expose] public section

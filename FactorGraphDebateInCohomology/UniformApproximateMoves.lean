@@ -7,7 +7,7 @@ public import FactorGraphDebateInCohomology.FiniteChoice
 
 All children are enclosed at a common stage. A rational tournament then
 chooses a move with local loss at most twice the requested dyadic error.
-This closes the effective composition of value approximation and finite choice.
+The procedure composes value approximation with finite rational choice.
 -/
 
 @[expose] public section

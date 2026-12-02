@@ -123,7 +123,7 @@ theorem map_lawPolynomial (hf : Function.Injective f.edge)
       map_zero, hi, hz]
 
 open Classical in
-/-- Proposition 3.3: the relative-class laws form a compatible family. -/
+/-- The relative-class laws form a compatible family (`prop:restriction`). -/
 theorem classProbability_pushforward (hf : Function.Injective f.edge)
     (D : Finset V) (B : Finset W) (hD : ∀ v ∈ D, f.vertex v ∈ B)
     (z : E → ℝ) (w : F → ℝ) (hw : ∀ e, 0 < w e)

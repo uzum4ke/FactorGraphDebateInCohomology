@@ -5,10 +5,8 @@ public import Mathlib.Computability.Primrec.List
 
 /-! # Uniform oracle programs
 
-The oracle is a formal parameter of one program. In particular this is
-stronger than asserting that, separately for every oracle, some program
-computes the required function. All constructors are ordinary effective
-operations on primitively encoded data.
+The oracle is a formal parameter of a program that is uniform in its oracle.
+All constructors are effective operations on primitively encoded data.
 -/
 
 @[expose] public section

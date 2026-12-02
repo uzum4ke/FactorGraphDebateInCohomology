@@ -31,7 +31,7 @@ theorem IsHomogeneous.full_log_estimate {r : ℝ}
     congrArg Real.log (M.odds_eq_restrict_closed M.componentTranscript M.targetComponent_closed)
   simpa only [ho, hn] using he
 
-/-- Lemma 6.3: a uniform estimate using the size of the visible target component. -/
+/-- A uniform estimate using the visible target component size (`lem:homogeneous`). -/
 theorem IsHomogeneous.transcript_log_estimate {r : ℝ}
     (hm : M.IsHomogeneous r (agreementStrength M.componentSize r)) (hr : 1 ≤ r)
     (S : M.Transcript) :

@@ -2,7 +2,7 @@ module
 
 public import FactorGraphDebateInCohomology.EdgePathSupport
 
-/-! # Edge-labelled paths agree with the earlier simple-graph path support -/
+/-! # Equivalence of edge-labelled and simple-graph path support -/
 
 @[expose] public section
 

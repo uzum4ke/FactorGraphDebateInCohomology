@@ -44,7 +44,7 @@ theorem transcriptLogOdds_eq_active_tagged (S : M.Transcript) :
     M.comparisonWeight_pos M.comparisonTag S.val none (some M.target) (by simp)
 
 open Classical in
-/-- The weak direction is now stated for the original factor-model judge. -/
+/-- Balanced preferences give the weak reveal direction for the original factor-model judge. -/
 theorem balanced_revelation_direction (i : Bit) (hi : M.HasPreferredLift i)
     (S T : M.Transcript) (hST : S.val ⊆ T.val) :
     0 ≤ spin i * M.transcriptLogOdds S ∧

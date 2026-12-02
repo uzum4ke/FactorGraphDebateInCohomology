@@ -17,8 +17,8 @@ The main results are `original_move_lists_weihrauch_LPOStar`,
 `attaining_move_oracle_iff_LLPO`, in `FactorGraphDebate.Effective`.
 
 The computability judgment is a uniform relative partial-recursion calculus
-on primitively encoded finite data. It does not assert a different program
-for each oracle. Finite graph data use a verified expansion into partition
+on primitively encoded finite data, with one program uniform in the oracle.
+Finite graph data use a verified expansion into partition
 polynomials and min/max instructions. The logical oracle interfaces are
 separate from the single-call Weihrauch reduction.
 -/

@@ -85,7 +85,7 @@ lemma enumerator_coeff (z : E → ℝ) (D : Finset V) (γ : K.H1 (A := Bit) D) :
 
 omit [Fintype V] in
 open Classical in
-/-- The expansion agrees with the product in equation (3.1). -/
+/-- The expansion agrees with the relative-class product (`eq:enumerator`). -/
 theorem enumerator_eq_product (z : E → ℝ) (D : Finset V) :
     K.enumerator z D = ∏ e : E,
       (1 + AddMonoidAlgebra.single (K.classOf D (Pi.single e 1)) (z e)) := by

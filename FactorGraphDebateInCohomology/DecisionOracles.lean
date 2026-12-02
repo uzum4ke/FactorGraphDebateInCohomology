@@ -5,11 +5,10 @@ public import FactorGraphDebateInCohomology.NamedRealArithmetic
 
 /-! # Exact decisions as oracle translations
 
-These structures describe supplied decision oracles, rather than asserting
-omniscience from classical logic. The translations inspect rational names.
+These structures specify supplied decision oracles on streams and rational names.
 `LPOOracle` includes a successful finite test in its nonzero answer; `WLPOOracle`
-only decides whether all tests fail. This preserves the distinction between
-the two interfaces even in the classical ambient metatheory of Lean.
+only decides whether all tests fail. The translations distinguish these two
+interfaces within classical Lean.
 -/
 
 @[expose] public section

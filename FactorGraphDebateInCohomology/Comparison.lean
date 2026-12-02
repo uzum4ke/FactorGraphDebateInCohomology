@@ -196,7 +196,7 @@ lemma unary_eq_comparison (v : V) (i : Bit) :
   · simp only [bitWeight_one]
     exact (mul_div_cancel₀ _ (ne_of_gt (M.unary_pos v 0))).symm
 
-/-- Equation (2.1): comparison coordinates preserve every assignment weight. -/
+/-- Comparison coordinates preserve every assignment weight (`eq:comparison-weight`). -/
 theorem assignmentWeight_eq_comparison (s : V → Bit) :
     M.assignmentWeight s = M.kappa * M.comparisonAssignmentWeight (M.referenceExtension s) := by
   classical

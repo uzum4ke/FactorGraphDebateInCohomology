@@ -13,8 +13,8 @@ checks this representation against arbitrary original factor models.
 `encodedStar_parameter_optimal` checks the lower family in original tables.
 
 The two reductions are uniform in the finite description and in the number of
-input streams. The upper reduction makes one parallel call. No quotient of
-all Weihrauch degrees or general represented-space library is needed.
+input streams. The upper reduction makes one parallel call. Reductions are
+defined for discrete problems on Baire names in `WeihrauchCore`.
 -/
 
 @[expose] public section

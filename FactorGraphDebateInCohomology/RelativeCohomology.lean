@@ -7,7 +7,7 @@ public import Mathlib.Tactic.Abel
 /-!
 # Relative cohomology of an edge-indexed graph
 
-This is the explicit quotient used in Section 3 of the manuscript. The
+This is the explicit quotient in the manuscript's relative-cohomology construction. The
 prescribed-boundary lemma is proved for every abelian coefficient group.
 -/
 
@@ -65,7 +65,7 @@ noncomputable def boundaryClass (D : Finset V) (b : D → A) : K.H1 (A := A) D :
 abbrev Primitive (D : Finset V) (b : D → A) (c : E → A) :=
   {s : V → A // (∀ v : D, s v = b v) ∧ K.coboundary s = c}
 
-/-- Lemma 3.1: a prescribed boundary is tested by its relative class. -/
+/-- A prescribed boundary is tested by its relative class (`lem:pinned`). -/
 theorem nonempty_primitive_iff (D : Finset V) (b : D → A) (c : E → A) :
     Nonempty (K.Primitive D b c) ↔ K.classOf D c = K.boundaryClass D b := by
   classical

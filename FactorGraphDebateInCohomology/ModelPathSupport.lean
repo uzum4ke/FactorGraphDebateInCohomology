@@ -43,7 +43,7 @@ noncomputable def requiredComparisonTranscript : M.Transcript := by
     Finset.mem_insert_self ..⟩
 
 open Classical in
-/-- Corollary 6.2 on the fixed tagged comparison skeleton. -/
+/-- The least sufficient transcript on a fixed tagged comparison skeleton (`cor:sufficient`). -/
 theorem comparison_universalSufficiency_iff (S : M.Transcript) :
     M.comparisonGraph.UniversallyTagSufficient none (some M.target) M.comparisonTag S.val ↔
       M.requiredComparisonTranscript.val ⊆ S.val := by

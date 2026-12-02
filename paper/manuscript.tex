@@ -1,9 +1,21 @@
-% Compile twice with pdfLaTeX. Both figures and the bibliography are self-contained.
+% Compile twice with pdfLaTeX. All figures and the bibliography are self-contained.
 \documentclass[11pt,reqno]{amsart}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amssymb}
 \usepackage[letterpaper,textwidth=5.85in,textheight=8.5in,centering]{geometry}
+\usepackage{placeins}
 \usepackage{tikz}
+\tikzset{
+  graph vertex/.style={circle,draw,fill=white,inner sep=0pt,
+    minimum size=16pt,font=\small},
+  graph pin/.style={graph vertex,double,double distance=.8pt},
+  graph edge/.style={line width=.8pt},
+  graph label/.style={font=\footnotesize,inner sep=1.5pt},
+  hidden vertex/.style={graph vertex,densely dashed,draw=black!55,text=black!65},
+  hidden edge/.style={densely dashed,draw=black!55,line width=.6pt},
+  branch vertex/.style={circle,fill=black!60,inner sep=1.6pt},
+  junction/.style={circle,fill=black,inner sep=1.7pt}
+}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdftitle={Heckett's Factor-Graph Debate in Relative Cohomology},
   pdfsubject={Heckett's judge, monotone revelation, and optimal play}}
@@ -100,7 +112,7 @@ This gives an exact representation of Heckett's judge. On a transcript
 \(S\), sample the edge differences independently according to their
 comparison weights, and let \(\mu_S\) be the distribution of their relative
 class. Write \(0\) and \(\lambda_S\) for the classes compatible with
-target bits zero and one. Theorem~\ref{thm:judge} gives
+target bits zero and one. Theorem~\ref{thm:judge} gives odds
 \[
                        O(S)=\frac{\mu_S(0)}{\mu_S(\lambda_S)}.
 \]
@@ -150,8 +162,45 @@ with a target \(t\in V\). Bits take values in the two-element field
 A missing unary table is the constant one. Bit \(0\) means true.
 A \textbf{transcript} is a set \(t\in S\subseteq V\). A reveal adjoins
 one unused vertex. Write \(E(S)\) for the edges of \(G\) with both
-endpoints in \(S\).
+endpoints in \(S\), as in Figure~\ref{fig:claim-transcript}.
 \end{definition}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % The vertex positions agree in all three panels.
+  \begin{scope}
+    \node[graph pin] (t) at (-1.35,0) {\(t\)};
+    \node[graph vertex] (v) at (0,0) {\(v\)};
+    \node[graph vertex] (w) at (1.35,0) {\(w\)};
+    \node[graph vertex] (u) at (-.68,.98) {\(u\)};
+    \draw[graph edge] (t)--(u)--(v)--(t) (v)--(w);
+    \node at (0,-1.05) {\small Claim graph \(G\)};
+  \end{scope}
+  \begin{scope}[xshift=4.35cm]
+    \node[graph pin] (t) at (-1.35,0) {\(t\)};
+    \node[graph vertex] (w) at (1.35,0) {\(w\)};
+    \node[graph label,below=1pt] at (t.south) {\(U_t\)};
+    \node[graph label,below=1pt] at (w.south) {\(U_w\)};
+    \node at (0,-1.05) {\small \(G[S]\), \(S=\{t,w\}\)};
+  \end{scope}
+  \begin{scope}[xshift=8.70cm]
+    \node[graph pin] (t) at (-1.35,0) {\(t\)};
+    \node[graph vertex] (v) at (0,0) {\(v\)};
+    \node[graph vertex] (w) at (1.35,0) {\(w\)};
+    \draw[graph edge] (t)--node[graph label,above]{\(W_{tv}\)}(v)
+                        --node[graph label,above]{\(W_{vw}\)}(w);
+    \foreach \name in {t,v,w}
+      \node[graph label,below=1pt] at (\name.south) {\(U_{\name}\)};
+    \node at (0,-1.05) {\small \(G[T]\), \(T=S\cup\{v\}\)};
+  \end{scope}
+\end{tikzpicture}
+\caption{A claim graph with target \(t\) (double circle). Only \(U_t,U_w\)
+are visible on \(\{t,w\}\). Revealing \(v\) adds its unary table and the
+pair tables on both incident edges of \(G[T]\).}
+\label{fig:claim-transcript}
+\end{figure}
+\FloatBarrier
 
 For a visible assignment \(s\), multiply the entries selected by its bits.
 To compare the target values, sum those weights with the target fixed at
@@ -211,7 +260,7 @@ at unequal bits. The factorization above gives the following graph.
 
 \begin{construction}[Tagged comparison graph]\label{def:graph}
 The comparison multigraph \(K_V\) has vertices \(\{g\}\cup V\) and
-distinguished vertices, or \emph{pins}, \(g,t\).
+distinguished vertices, or \textbf{pins}, \(g,t\).
 \begin{enumerate}
 \item \textbf{Attach and tag the factor edges.}
 Each factor contributes the following edges, retaining parallel edges
@@ -229,7 +278,7 @@ before the factor enters.
 
 \item \textbf{Restrict to a transcript.}
 The graph \(K_S\) has vertices \(\{g\}\cup S\) and all edges whose tags
-are contained in \(S\). Its \emph{active graph} \(K_S^\circ\) retains
+are contained in \(S\). Its \textbf{active graph} \(K_S^\circ\) retains
 all these vertices and just the edges of weight different from one.
 
 \item \textbf{Recover the assignment weight.}
@@ -257,12 +306,12 @@ Figure~\ref{fig:triangle} shows the active edges in the opening example.
 \begin{tikzpicture}[x=1cm,y=1cm,
  vertex/.style={circle,draw,fill=white,inner sep=1pt,minimum size=17pt},
  weight/.style={font=\small,inner sep=2pt}]
-  \node[vertex] (a) at (0,0) {\(t\)};
+  \node[vertex,double,double distance=.8pt] (a) at (0,0) {\(t\)};
   \node[vertex] (b) at (2.25,0) {\(u\)};
   \draw (a) -- (b);
   \node at (1.125,-.78) {\small Claim graph};
-  \node[vertex] (g) at (4.1,0) {\(g\)};
-  \node[vertex] (t) at (6.95,0) {\(t\)};
+  \node[vertex,double,double distance=.8pt] (g) at (4.1,0) {\(g\)};
+  \node[vertex,double,double distance=.8pt] (t) at (6.95,0) {\(t\)};
   \node[vertex] (u) at (5.525,1.03) {\(u\)};
   \draw[thick] (g) -- node[weight,below]{\(4/3\)} (t);
   \draw[thick,dashed] (g) -- node[weight,above left]{\(1/3\)} (u);
@@ -284,6 +333,36 @@ Moving the row factor to \(U_t=(2,1)\) and setting \(W_{tu}\equiv1\)
 preserves every full joint weight. Now the singleton odds are already
 two. An edge's endpoints specify what it compares. Its tag specifies
 when that comparison enters the judge's sum.
+Figure~\ref{fig:visibility-tags} follows \(gt\) through the two presentations.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[anchor=west,font=\small] at (0,.77) {Source and tag};
+  \node[font=\small] at (4.05,.77) {\(S=\{t\}\)};
+  \node[font=\small] at (7.82,.77) {\(T=\{t,u\}\)};
+  \node[font=\small] at (10.8,.77) {\(O(S)\to O(T)\)};
+  \draw[black!45,line width=.35pt] (0,.49)--(11.92,.49);
+  \node[anchor=west,font=\small] at (0,0) {\(W_{tu}\), tag \(\{t,u\}\)};
+  \node[anchor=west,font=\small] at (0,-.94) {\(U_t\), tag \(\{t\}\)};
+  \foreach \height/\source in {0/pair,-.94/unary}{
+    \node[graph pin] (oldg-\source) at (3.45,\height) {\(g\)};
+    \node[graph pin] (oldt-\source) at (4.65,\height) {\(t\)};
+    \node[graph pin] (newg) at (6.72,\height) {\(g\)};
+    \node[graph pin] (newt) at (7.92,\height) {\(t\)};
+    \node[graph vertex] at (8.99,\height) {\(u\)};
+    \draw[graph edge] (newg)--(newt);
+  }
+  % The unary comparison is already visible in the second row.
+  \draw[graph edge] (oldg-unary)--(oldt-unary);
+  \node at (10.8,0) {\(1\to2\)};
+  \node at (10.8,-.94) {\(2\to2\)};
+\end{tikzpicture}
+\caption{Visibility of the comparison \(gt\), of weight \(1/2\).
+The pair tag activates it when \(u\) appears. The unary tag activates
+it as soon as \(t\) appears. The full active graphs coincide.}
+\label{fig:visibility-tags}
+\end{figure}
 
 The construction also gives canonical inclusions \(K_S\subseteq K_T\)
 for \(S\subseteq T\). To see this directly, let \(B_S\) be the discrete
@@ -519,7 +598,38 @@ Independence gives
  q_1(\{t\},V)=2(3/4)(1/4)=3/8 .
 \]
 The ratio of the two probabilities is \(5/3\), carrying the old
-odds \(3/4\) to \(5/4\).
+odds \(3/4\) to \(5/4\). Figure~\ref{fig:class-masses} shows both
+calculations in the four relative classes of the active triangle.
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[c]{.30\linewidth}
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[graph pin] (g) at (-1.25,0) {\(g\)};
+  \node[graph pin] (t) at (1.25,0) {\(t\)};
+  \node[graph vertex] (u) at (0,1.04) {\(u\)};
+  \draw[graph edge] (g)--node[graph label,below]{\(b_{gt}\)}(t);
+  \draw[graph edge,dashed] (g)--node[graph label,above left]{\(b_{gu}\)}(u)
+           --node[graph label,above right]{\(b_{ut}\)}(t);
+\end{tikzpicture}
+\end{minipage}\hspace{.02\linewidth}%
+\begin{minipage}[c]{.46\linewidth}
+\centering\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}c@{\hspace{10pt}}cc@{\hspace{10pt}}c@{}}
+  & \multicolumn{2}{c}{\(b_{gu}\oplus b_{ut}\)} & \\ \cline{2-3}
+  \(b_{gt}\) & \(0\) & \(1\) & Row sum \\ \hline
+  \(0\) & \(\boldsymbol{15/56}\) & \(9/56\) & \(24/56\) \\
+  \(1\) & \(20/56\) & \(\boldsymbol{12/56}\) & \(32/56\)
+\end{tabular}
+\end{minipage}
+\caption{Class masses on the active triangle. Restriction to the direct
+edge gives the row sums and odds \(24/32=3/4\). After the reveal the
+two path sums must agree. The bold diagonal gives odds \(15/12=5/4\).}
+\label{fig:class-masses}
+\end{figure}
+
 Each of the two unit edges of the pair adds a fair bit whose value
 is prescribed by the pins and the active bits. The probabilities become
 \(5/32\) and \(3/32\), leaving their ratio \(5/3\).
@@ -657,7 +767,7 @@ for the resulting log odds.
 \item \textbf{Form the class with both pins fixed.}
 Put \(P=P(K_V^\circ)\) and \(D=\{g,t\}\). The signing \(\alpha\) is
 one preferred edge pattern, whether or not any labeling realizes it.
-Its \emph{relative preference class} \(a_P=[\alpha|_P]\) belongs to
+Its \textbf{relative preference class} \(a_P=[\alpha|_P]\) belongs to
 the same kind of quotient that counted compatible patterns in
 Theorem~\ref{thm:judge},
 \[
@@ -670,7 +780,7 @@ The absolute class forgets this distinction.
 \end{enumerate}
 \end{construction*}
 
-Call \(P\) \emph{balanced} if every cycle has preferred parity zero. When the
+Call \(P\) \textbf{balanced} if every cycle has preferred parity zero. When the
 pins are joined the zero absolute class has two relative lifts.
 By Lemma~\ref{lem:pinned}, \(a_P=i\lambda_P\) means that a labeling
 with target bit \(i\) satisfies every preferred comparison on \(P\).
@@ -678,6 +788,44 @@ The judge, however, sums over every labeling, including those that
 violate some preferences. To conclude that every reveal reinforces
 the same verdict, one has to pass from compatibility of a single
 pattern to an inequality between the two sums.
+Figure~\ref{fig:path-support} gives the three possibilities on two
+pin-to-pin paths with the same attached cycle.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \foreach \offset/\upperbit/\lowerbit/\result in {
+    0/0/0/{\(a_P=0\)},
+    4.28/1/1/{\(a_P=\lambda_P\)},
+    8.56/0/1/{\(a_P\notin\{0,\lambda_P\}\)}}{
+    \begin{scope}[shift={(\offset,0)}]
+      \node[graph pin] (g) at (-1.42,0) {\(g\)};
+      \node[graph pin] (t) at (1.42,0) {\(t\)};
+      \node[graph vertex] (a) at (0,.74) {\(a\)};
+      \node[graph vertex] (b) at (0,-.74) {\(b\)};
+      \node[branch vertex] (c) at (-.63,1.73) {};
+      \node[branch vertex] (d) at (.63,1.73) {};
+      \draw[draw=black!60,line width=.6pt,
+        every node/.style={graph label,text=black!70}]
+        (a)--node[left=3pt]{\(0\)}(c)--node[above]{\(1\)}(d)
+           --node[right=3pt]{\(0\)}(a);
+      \draw[line width=1.1pt]
+        (g)--node[graph label,above left]{\(0\)}(a)
+           --node[graph label,above right]{\(\upperbit\)}(t);
+      \draw[line width=1.1pt]
+        (g)--node[graph label,below left]{\(0\)}(b)
+           --node[graph label,below right]{\(\lowerbit\)}(t);
+      \node[font=\small] at (0,-1.38) {\result};
+    \end{scope}
+  }
+\end{tikzpicture}
+\caption{The bold diamond is the path support \(P\). Edge labels give
+preferred differences. From left to right, the two paths both select
+zero, both select one, or select opposite bits. The grey cycle has
+odd preferred parity in every panel. Its single attachment at \(a\)
+makes its contribution cancel from the odds.}
+\label{fig:path-support}
+\end{figure}
 
 \begin{mainthm}[Balance and monotone revelation]\label{thm:balance}
 Suppose \(g\) and \(t\) are joined in \(K_V^\circ\). The following
@@ -892,7 +1040,8 @@ exactly when \(F_R=0\).
 Put \(y_e=s\) and \(y_f=\delta=R/[2(1+R)]\). Give the remaining
 edges on \(p_0\cup p_1\) penalty zero and all edges off the union
 penalty one.
-Cutting \(e,f\) from the union leaves two trees, one per pin.
+Cutting \(e,f\) from the union leaves two trees, one per pin
+(Figure~\ref{fig:two-cuts}).
 The pin bits determine a unique labeling satisfying all tree edges.
 At equal pins it violates only \(f\) among the cut edges, and at
 unequal pins it violates only \(e\). Vertices off the union contribute
@@ -900,6 +1049,36 @@ the same multiplicity \(M\ge1\) to both sums.
 The pinned sums on this face are \(B_0=M\delta\) and \(B_1=Ms\).
 Thus \(F_R\) at \(s=0\) is at least \(\delta\), while at \(s=1\)
 it is at most \(-\delta\).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \foreach \offset/\panel in {0/uncut,6.5/cut}{
+    \begin{scope}[shift={(\offset,0)},name prefix=\panel-]
+      \node[graph pin] (g) at (-2.22,0) {\(g\)};
+      \node[graph pin] (t) at (2.22,0) {\(t\)};
+      \node[junction] (left) at (-1.43,0) {};
+      \node[junction] (right) at (1.43,0) {};
+      \node[junction] (nw) at (-.64,.62) {};
+      \node[junction] (ne) at (.64,.62) {};
+      \node[junction] (sw) at (-.64,-.62) {};
+      \node[junction] (se) at (.64,-.62) {};
+      \draw[graph edge] (g)--(left) (nw)--(left)--(sw)
+        (t)--(right) (ne)--(right)--(se);
+    \end{scope}
+  }
+  \draw[graph edge] (uncut-nw)--node[graph label,above]{\(e\)}(uncut-ne)
+                    (uncut-sw)--node[graph label,below]{\(f\)}(uncut-se);
+  \node[font=\small] at (0,-1.22) {Upper path \(p_0\), lower path \(p_1\)};
+  \node[font=\small] at (6.5,-1.22) {After cutting \(e\) and \(f\)};
+\end{tikzpicture}
+\caption{The upper and lower paths have preferred parities zero and one.
+On the face where the tree penalties vanish, each pin fixes its tree's
+labeling. Equal pins violate only \(f\), of penalty \(\delta\), giving
+\(B_0=M\delta\). Unequal pins violate only \(e\), of penalty \(s\),
+giving \(B_1=Ms\).}
+\label{fig:two-cuts}
+\end{figure}
 
 \item \textbf{Move the fixed penalties into the interior.}
 Let \(m=|E(K_V^\circ)|\) and \(N=2^{|V|-1}\), the number of
@@ -991,6 +1170,10 @@ edges of \(P\). This gives the formula and the least transcript.
 For disconnected pins the union is empty and all transcripts are
 tied, so the least transcript is \(\{t\}\).
 \end{proof}
+
+In the pair-tag row of Figure~\ref{fig:visibility-tags}, \(P\) is the
+single edge \(gt\). Its tag makes \(\{t,u\}\) the least transcript of
+zero oscillation, even though \(u\) lies outside \(P\).
 
 Switching the target illustrates the two pieces of information in
 this corollary. It exchanges the preferred verdicts and preserves
@@ -1194,6 +1377,37 @@ Max reveals non-target vertices of \(C\), and \(h\) turns do not cover
 them. If Min ever plays inside, all outside vertices are already
 visible. Since \(2h<n-1\), a vertex is still hidden at the end and it
 belongs to \(C\).
+Figure~\ref{fig:coverage} illustrates both budgets on one claim graph.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \foreach \offset/\panel/\bstyle/\ystyle/\rightedge in {
+      0/one/{hidden vertex}/{hidden vertex}/{hidden edge},
+      6.25/two/{graph vertex}/{graph vertex}/{graph edge}}{
+    \begin{scope}[shift={(\offset,0)},name prefix=\panel-]
+      \node[graph vertex] (a) at (-1.35,.4) {\(a\)};
+      \node[graph pin] (t) at (0,.4) {\(t\)};
+      \node[\bstyle] (b) at (1.35,.4) {\(b\)};
+      \draw[graph edge] (a)--(t);
+      \draw[\rightedge] (t)--(b);
+      \node[graph vertex] (x) at (-1.35,-.48) {\(x\)};
+      \node[\ystyle] (y) at (0,-.48) {\(y\)};
+      \node[hidden vertex] (z) at (1.35,-.48) {\(z\)};
+    \end{scope}
+  }
+  \node[font=\small] at (0,1.12) {\(h=1\)};
+  \node[font=\small] at (6.25,1.12) {\(h=2\)};
+  \node[font=\small] at (0,-1.09) {Reveals \(a,x\)};
+  \node[font=\small] at (6.25,-1.09) {Reveals \(a,x,b,y\)};
+\end{tikzpicture}
+\caption{One and two turns per player on the same six-vertex graph.
+Dashed vertices are still hidden. At \(h=1\), Min can play an isolate
+and keep the target component incomplete. At \(h=2\), either player
+can cover \(a,t,b\) on their own turns even if an isolate stays hidden.}
+\label{fig:coverage}
+\end{figure}
+\FloatBarrier
 
 \subsection{The price of one missing vertex}
 This strategy leaves different vertices hidden against different
@@ -1518,7 +1732,7 @@ are \(7a+9b\). The full odds then equal \(30/29\) for all \(a,b\).
 \begin{tikzpicture}[x=1.65cm,y=.85cm,
     claim/.style={circle,draw,inner sep=1pt,minimum size=17pt},
     edgefactor/.style={font=\small,inner sep=4pt}]
-  \node[claim] (t) at (0,1) {\(t\)};
+  \node[claim,double,double distance=.8pt] (t) at (0,1) {\(t\)};
   \node[claim] (u) at (2,1) {\(u\)};
   \node[claim] (v) at (2,-1) {\(v\)};
   \node[claim] (w) at (0,-1) {\(w\)};

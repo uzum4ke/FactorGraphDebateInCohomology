@@ -1,6 +1,6 @@
 {
   "source": "paper/manuscript.tex",
-  "source_sha256": "7e6013244b0205572a5bcac9cbc5c662d29d85b1691e910fb57c3104d94d2a63",
+  "source_sha256": "4d142e82a270c00e3cd3205e6473e57e253183871ce973d9be3eda1d359e1b9c",
   "namespace": "FactorGraphDebate",
   "description": "Correspondence between manuscript statements and checked Lean declarations. Coverage notes describe differences in representation, proof, or scope.",
   "status_key": {
@@ -12,7 +12,7 @@
       "id": "def:model",
       "kind": "definition",
       "title": "Factor model and transcript",
-      "source_line": 156,
+      "source_line": 195,
       "status": "formalized",
       "lean_declarations": [
         "FactorGraphDebate.FactorModel",
@@ -28,7 +28,7 @@
       "id": "ex:hidden-field",
       "kind": "example",
       "title": "When the one-edge verdict reverses",
-      "source_line": 224,
+      "source_line": 263,
       "status": "formalized",
       "lean_declarations": [
         "FactorGraphDebate.Examples.hiddenField_full_odds",
@@ -46,7 +46,7 @@
       "id": "lem:table",
       "kind": "lemma",
       "title": "Three comparisons in a pair table",
-      "source_line": 244,
+      "source_line": 283,
       "status": "formalized",
       "lean_declarations": [
         "FactorGraphDebate.PairCoordinates.ofNormalized",
@@ -63,7 +63,7 @@
       "id": "def:graph",
       "kind": "construction",
       "title": "Tagged comparison graph",
-      "source_line": 261,
+      "source_line": 300,
       "status": "formalized",
       "lean_declarations": [
         "FactorGraphDebate.FactorModel.comparisonGraph",
@@ -84,7 +84,7 @@
       "id": "def:relative",
       "kind": "definition in subsection",
       "title": "Relative cochains, cohomology, and the boundary class",
-      "source_line": 400,
+      "source_line": 439,
       "status": "formalized",
       "lean_declarations": [
         "FactorGraphDebate.Graph.relativeCochains",
@@ -99,7 +99,7 @@
       "id": "lem:pinned",
       "kind": "lemma",
       "title": "A prescribed boundary",
-      "source_line": 418,
+      "source_line": 457,
       "status": "formalized",
       "lean_declarations": [
         "FactorGraphDebate.Graph.nonempty_primitive_iff",
@@ -118,7 +118,7 @@
       "id": "def:enumerator",
       "kind": "definition in subsection",
       "title": "The relative-class enumerator and normalized law",
-      "source_line": 447,
+      "source_line": 486,
       "status": "formalized",
       "lean_declarations": [
         "FactorGraphDebate.Graph.enumerator",
@@ -134,7 +134,7 @@
       "id": "thm:judge",
       "kind": "mainthm",
       "title": "Heckett's judge in relative cohomology",
-      "source_line": 469,
+      "source_line": 508,
       "status": "formalized",
       "lean_declarations": [
         "FactorGraphDebate.FactorModel.partition_eq_coefficient",
@@ -157,7 +157,7 @@
       "id": "prop:restriction",
       "kind": "proposition",
       "title": "Restriction of the class law",
-      "source_line": 506,
+      "source_line": 545,
       "status": "formalized",
       "lean_declarations": [
         "FactorGraphDebate.FactorModel.restrictClass_refl",
@@ -178,7 +178,7 @@
       "id": "eq:extension",
       "kind": "construction*",
       "title": "Extension probabilities for a reveal",
-      "source_line": 537,
+      "source_line": 576,
       "status": "formalized",
       "lean_declarations": [
         "FactorGraphDebate.FactorModel.Compatible",
@@ -196,7 +196,7 @@
       "id": "thm:revelation",
       "kind": "theorem",
       "title": "Revelation law",
-      "source_line": 570,
+      "source_line": 609,
       "status": "formalized",
       "lean_declarations": [
         "FactorGraphDebate.FactorModel.revelation_law"
@@ -216,7 +216,7 @@
       "id": "lem:gluing",
       "kind": "lemma",
       "title": "Gluing at the boundary",
-      "source_line": 666,
+      "source_line": 705,
       "status": "formalized",
       "lean_declarations": [
         "FactorGraphDebate.Graph.pinOdds_glue_subsingleton",
@@ -231,7 +231,7 @@
       "id": "thm:path",
       "kind": "theorem",
       "title": "Dependence on an edge",
-      "source_line": 690,
+      "source_line": 729,
       "status": "formalized",
       "lean_declarations": [
         "FactorGraphDebate.Graph.pinOdds_eq_pathSupport",
@@ -251,7 +251,7 @@
       "id": "unlabeled:the-relative-preference-class",
       "kind": "construction*",
       "title": "The relative preference class",
-      "source_line": 746,
+      "source_line": 785,
       "status": "formalized",
       "lean_declarations": [
         "FactorGraphDebate.Graph.pinOdds_preferred",
@@ -272,7 +272,7 @@
       "id": "thm:balance",
       "kind": "mainthm",
       "title": "Balance and monotone revelation",
-      "source_line": 830,
+      "source_line": 869,
       "status": "formalized",
       "lean_declarations": [
         "FactorGraphDebate.Graph.theoremB",
@@ -303,7 +303,7 @@
       "id": "lem:parity",
       "kind": "lemma",
       "title": "Path parities and the relative lift",
-      "source_line": 870,
+      "source_line": 909,
       "status": "formalized",
       "lean_declarations": [
         "FactorGraphDebate.Graph.preferenceClass_iff_path_parity",
@@ -320,7 +320,7 @@
       "id": "lem:gks",
       "kind": "lemma",
       "title": "Ferromagnetic two-point function",
-      "source_line": 918,
+      "source_line": 957,
       "status": "formalized",
       "lean_declarations": [
         "FactorGraphDebate.Graph.isingCorrelation_nonneg",
@@ -350,7 +350,7 @@
       "id": "rem:obstruction",
       "kind": "remark",
       "title": "What a conflict permits",
-      "source_line": 1122,
+      "source_line": 1161,
       "status": "formalized",
       "lean_declarations": [
         "FactorGraphDebate.Graph.signedOdds_surjective_of_unbalanced",
@@ -377,7 +377,7 @@
       "id": "cor:osc",
       "kind": "corollary",
       "title": "Exact oscillation",
-      "source_line": 1157,
+      "source_line": 1196,
       "status": "formalized",
       "lean_declarations": [
         "FactorGraphDebate.Graph.balanced_oscillation",
@@ -396,7 +396,7 @@
       "id": "ex:balanced",
       "kind": "example",
       "title": "The two balanced boundary classes",
-      "source_line": 1182,
+      "source_line": 1221,
       "status": "formalized",
       "lean_declarations": [
         "FactorGraphDebate.Examples.balanced_singleton_odds",
@@ -416,7 +416,7 @@
       "id": "def:game",
       "kind": "definition",
       "title": "Alternating revelation game",
-      "source_line": 1215,
+      "source_line": 1254,
       "status": "formalized",
       "lean_declarations": [
         "FactorGraphDebate.RevelationGame.value",
@@ -433,7 +433,7 @@
       "id": "cor:game",
       "kind": "corollary",
       "title": "Multiplicative discrepancy",
-      "source_line": 1244,
+      "source_line": 1283,
       "status": "formalized",
       "lean_declarations": [
         "FactorGraphDebate.FactorModel.multiplicative_discrepancy"
@@ -448,7 +448,7 @@
       "id": "cor:budget-monotone",
       "kind": "corollary",
       "title": "More moves on a fixed balanced model",
-      "source_line": 1262,
+      "source_line": 1301,
       "status": "formalized",
       "lean_declarations": [
         "FactorGraphDebate.Graph.balanced_budget_error",
@@ -466,7 +466,7 @@
       "id": "thm:budget",
       "kind": "mainthm",
       "title": "Sharp worst-case error for optimal play",
-      "source_line": 1286,
+      "source_line": 1325,
       "status": "formalized",
       "lean_declarations": [
         "FactorGraphDebate.FactorModel.zero_error_budget",
@@ -491,7 +491,7 @@
       "id": "def:sufficient",
       "kind": "definition",
       "title": "Universal sufficiency",
-      "source_line": 1318,
+      "source_line": 1357,
       "status": "formalized",
       "lean_declarations": [
         "FactorGraphDebate.Graph.UniversallyTagSufficient",
@@ -506,7 +506,7 @@
       "id": "cor:sufficient",
       "kind": "corollary",
       "title": "Least sufficient transcript",
-      "source_line": 1328,
+      "source_line": 1367,
       "status": "formalized",
       "lean_declarations": [
         "FactorGraphDebate.Graph.least_universallyTagSufficient",
@@ -529,7 +529,7 @@
       "id": "lem:homogeneous",
       "kind": "lemma",
       "title": "A uniform estimate for homogeneous tables",
-      "source_line": 1420,
+      "source_line": 1459,
       "status": "formalized",
       "lean_declarations": [
         "FactorGraphDebate.FactorModel.IsHomogeneous.transcript_log_estimate"
@@ -546,7 +546,7 @@
       "id": "lem:separation",
       "kind": "lemma",
       "title": "Separation of the full target component",
-      "source_line": 1457,
+      "source_line": 1496,
       "status": "formalized",
       "lean_declarations": [
         "FactorGraphDebate.FactorModel.separatingModel_full",
@@ -565,7 +565,7 @@
       "id": "rem:worst",
       "kind": "remark",
       "title": "Individual models and the supremum",
-      "source_line": 1512,
+      "source_line": 1551,
       "status": "formalized",
       "lean_declarations": [
         "FactorGraphDebate.FactorModel.unbounded_homogeneous_error"
@@ -584,7 +584,7 @@
       "id": "rem:presentation",
       "kind": "remark",
       "title": "The effect of deleting unit edges",
-      "source_line": 1584,
+      "source_line": 1623,
       "status": "formalized",
       "lean_declarations": [
         "FactorGraphDebate.Graph.deletionMap_surjective",
@@ -603,7 +603,7 @@
       "id": "rem:descent",
       "kind": "remark",
       "title": "Returning to the original table entries",
-      "source_line": 1615,
+      "source_line": 1654,
       "status": "partial",
       "lean_declarations": [
         "FactorGraphDebate.FactorModel.contributing_triangle_parity",
@@ -628,7 +628,7 @@
       "id": "prop:fourier",
       "kind": "proposition",
       "title": "Fourier expansion and fixed-weight reversals",
-      "source_line": 1636,
+      "source_line": 1675,
       "status": "formalized",
       "lean_declarations": [
         "FactorGraphDebate.Graph.relative_annihilator_iff",
@@ -650,7 +650,7 @@
       "id": "ex:cycle",
       "kind": "example",
       "title": "Reversal only when a cycle closes",
-      "source_line": 1692,
+      "source_line": 1731,
       "status": "formalized",
       "lean_declarations": [
         "FactorGraphDebate.Examples.fourCycle_full_odds",
@@ -673,7 +673,7 @@
       "id": "rem:attenuation",
       "kind": "remark",
       "title": "Attenuation of a message",
-      "source_line": 1759,
+      "source_line": 1798,
       "status": "partial",
       "lean_declarations": [
         "FactorGraphDebate.FactorModel.interaction_bias_sqrt",
@@ -697,7 +697,7 @@
       "id": "cor:path-tests",
       "kind": "corollary",
       "title": "Path tests on arbitrary positive tables",
-      "source_line": 1809,
+      "source_line": 1848,
       "status": "formalized",
       "lean_declarations": [
         "FactorGraphDebate.Graph.pathSignCertificate_pos_iff",
@@ -726,7 +726,7 @@
       "id": "prop:chambers",
       "kind": "proposition",
       "title": "Semialgebraic dependence of optimal play",
-      "source_line": 1866,
+      "source_line": 1905,
       "status": "formalized",
       "lean_declarations": [
         "FactorGraphDebate.FactorModel.chamber_semialgebraic",
@@ -749,7 +749,7 @@
       "id": "rem:decisions",
       "kind": "remark",
       "title": "Exact values and discrete decisions",
-      "source_line": 1912,
+      "source_line": 1951,
       "status": "partial",
       "lean_declarations": [
         "FactorGraphDebate.Effective.sign_oracle_iff_LPO",
@@ -776,7 +776,7 @@
       "id": "prop:weihrauch",
       "kind": "proposition",
       "title": "Weihrauch degree of listing all optimal moves",
-      "source_line": 1974,
+      "source_line": 2013,
       "status": "formalized",
       "lean_declarations": [
         "FactorGraphDebate.Effective.polynomialMoveLists_le_LPOStar",
@@ -865,7 +865,7 @@
     "manuscript": {
       "compiler": "pdfLaTeX",
       "passes": 2,
-      "pages": 26,
+      "pages": 27,
       "result": "passed without compilation warnings or unresolved references"
     },
     "statement_index": {
